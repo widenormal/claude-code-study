@@ -87,9 +87,11 @@
 
 | Layer | 場所 | 役割 | 読み込みタイミング |
 |-------|------|------|-------------------|
-| 1 | `CLAUDE.md` | コアルール | 毎ターン自動注入 |
-| 2 | `memory/` | セッション状態 | セッション開始時 |
-| 3 | `.claude/skills/` | 手順スキル | 必要時にオンデマンド |
+| 1 | `CLAUDE.md`（正本）、`AGENTS.md`（案内） | 決まり | 毎ターン注入 |
+| 2 | `memory/active-context/<姓>.md` ＋ 従来の `memory/active-context.md` | いまの状態（`profile/`・`learnings/` は補助） | セッション開始時 |
+| 3 | `memory/decisions.md` | 決定履歴 | 作業の前に `bash scripts/decisions-tool.sh latest memory/decisions.md` |
+
+`.claude/skills/` は手順の置き場（記憶ではない）。必要な手順を参照する。
 ```
 
 ### 4. settings.json の配置

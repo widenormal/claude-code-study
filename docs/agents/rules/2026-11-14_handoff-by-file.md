@@ -16,11 +16,13 @@ Template本体の3層は、層ごとにファイル（群）が独立し、読�
 
 | Layer | 場所 | 役割 | 読み方 |
 |---|---|---|---|
-| 1 | `CLAUDE.md` | コアルール | 毎ターン |
-| 2 | `memory/` ＋ `profile/` ＋ `learnings/` ＋ `<domain>/visited/` | セッション状態・辞書・学習・除外 | セッション開始時。中はさらに独立ファイル（①状態 `memory/active-context.md` は全文、②辞書は該当節、③学習 `learnings/insights.md` は見出しのみ、④除外はリスト、⑤未来は任意） |
-| 3 | `.claude/skills/` | 手順スキル | 必要なときだけ |
+| 1 | `CLAUDE.md`（正本）、`AGENTS.md`（案内） | 決まり | 毎ターン注入 |
+| 2 | `memory/active-context/<姓>.md` ＋ 従来の `memory/active-context.md` | いまの状態（`profile/`・`learnings/` は補助） | セッション開始時 |
+| 3 | `memory/decisions.md` | 決定履歴 | 作業の前に `bash scripts/decisions-tool.sh latest memory/decisions.md` |
 
-取り次ぎでもこの仕組みを使う。ファイル名は取り次ぎ用に合わせ、役割と読み方を対応させる。
+`.claude/skills/` は手順の置き場（記憶ではない）。必要な手順を参照する。
+
+取り次ぎの01〜03は記憶3層とは別の軸である。以下は取り次ぎの役割と読み方を示す。
 
 ## 置き方
 
@@ -45,7 +47,7 @@ Template本体の3層は、層ごとにファイル（群）が独立し、読�
 |---|---|---|---|---|
 | Layer 1 | `01_message.md` | Layer 1（毎回読む短い核） | フォルダの場所、結論1〜2行、してほしいこと（読む層と、詳細なら節名） | 数行（8行以内） |
 | Layer 2 | `02_summary.md` | Layer 2の①状態層（`active-context.md`） | 決定事項、未決、次の一手（動詞で書く）。`03_details.md` の見出し一覧だけ添えてよい | 20〜30行（上限の目安100行。Templateのセッションサマリーと同じ） |
-| Layer 3 | `03_details.md` | Layer 3および学習層の本文（オンデマンド） | 調査結果、表、ログ、下書き。見出しで節を分ける | 行数上限なし。全文読み禁止。必要な節だけ |
+| Layer 3 | `03_details.md` | 取り次ぎの詳細資料（オンデマンド） | 調査結果、表、ログ、下書き。見出しで節を分ける | 行数上限なし。全文読み禁止。必要な節だけ |
 
 チャットやSendToAgentのメッセージは、`01_message.md` と同じ数行にする（場所＋結論＋依頼）。Layer 2・3の本文は貼らない。
 

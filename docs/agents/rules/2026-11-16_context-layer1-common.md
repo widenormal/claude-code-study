@@ -5,6 +5,8 @@
 - 状態：**2026-11-16 17:14 JST 若松さん承認**（初版。2026-11-16 17:04 JST の指示で作成）。配布・AGENTS.mdへの反映・各リポジトリの変更は若松さんの承認後。配布は Template（榊さん）。
 - 設計の正本：`/workspace/knowledge/agents/rules/2026-11-16_llm-context-layers.md`（3層の考え方・書式・上限行数・試行の順番）
 
+- **Templateの記憶3層の読み方**：① `CLAUDE.md`（決まりの正本、毎ターン。`AGENTS.md` は案内）→ ② `memory/active-context/<姓>.md`（いまの状態、従来の `active-context.md` もセッション開始時）→ ③ 作業の前に `bash scripts/decisions-tool.sh latest memory/decisions.md`（決定履歴）。`.claude/skills/` は手順の置き場（記憶ではない）。
+
 ## 1. 決まりの正本（承認済み。各1行＋絶対パス）
 
 - **全Bot共通の作業ルール本体**（目的、LLMの使い分け、呼び出し方、守ること、報告の形）
@@ -32,7 +34,7 @@
 
 次の3つは**案であり、いま全Botに強制するものではない**。試行と承認を経てから効く。
 
-- **3層の読み方**：①全Bot共通 → ②Bot・リポジトリごと（`<リポ>/AGENTS.md`・`CLAUDE.md`・`memory/`）→ ③作業の種類ごと（`<リポ>/docs/site-rules/<種類>.md`）。上から順に読み、全部は読まない。
+- **取り次ぎの指示文3層の読み方**（Templateの記憶3層とは別）：①全Bot共通 → ②Bot・リポジトリごと（`<リポ>/AGENTS.md`・`CLAUDE.md`・`memory/`）→ ③作業の種類ごと（`<リポ>/docs/site-rules/<種類>.md`）。上から順に読み、全部は読まない。
 - **合格条件の渡し方**：取り次ぐ前に、指示文の冒頭へ①②③の絶対パスと合格条件を書く。判定できる形で書く。書けていない取り次ぎは送らない。受け手は空欄なら作業を始めずに1行で差し戻す。
 - **必須スキル化**：取り次ぎ手順を共有スキル `handoff-context-layers` として、自分以外のLLM・Botに作業を渡すBot全員の必須スキルにする（決定事項6-11）。本文案は `/workspace/knowledge/agents/rules/2026-11-16_handoff-context-layers_SKILL.md`。**スキルカタログには入れておらず、インストール・配布もしていない。**
 
