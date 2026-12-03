@@ -13,7 +13,7 @@
 # ----------------------------------------------------------------------
 # 🔧 リポジトリ適応時のカスタマイズポイント
 # ----------------------------------------------------------------------
-# 1. VAULT 名を自分の 1Password vault に変更（既定: claude-code-secrets）
+# 1. VAULT 名を自分の 1Password vault に変更（既定: claude-code-secrets（ID: aandu7k25tuk5sjyfbtih2bcyq））
 # 2. op_field の item 名を実 vault に存在するものに変更
 # 3. domain-specific な env file 出力ブロック（"# >>> CUSTOM DOMAIN" 以下）を
 #    用途に合わせて追加・削除する
@@ -55,7 +55,7 @@ fi
 # ----------------------------------------------------------------------
 # CUSTOMIZE: vault 名（既定は claude-code-secrets / 自分の vault 名に変更可）
 # ----------------------------------------------------------------------
-VAULT="claude-code-secrets"
+VAULT="aandu7k25tuk5sjyfbtih2bcyq"
 
 # op item get wrapper — 非ASCIIフィールド名（"認証情報"）は op read だと
 # "invalid character in secret reference" で蹴られるので item get + --fields を使う。

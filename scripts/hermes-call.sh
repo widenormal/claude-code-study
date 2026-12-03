@@ -10,7 +10,7 @@ set -euo pipefail
 #     1. 環境変数 XAI_API_KEY
 #     2. ~/.grok-env を source して再判定
 #     3. OP_SERVICE_ACCOUNT_TOKEN がある場合、op CLI で
-#        op://claude-code-secrets/Grok API Key (Template)/credential
+#        op://aandu7k25tuk5sjyfbtih2bcyq/Grok API Key (Template)/credential
 #        から取得
 #
 # 使い方:
@@ -106,7 +106,7 @@ diag_and_die() {
     echo "  - OP_SERVICE_ACCOUNT_TOKEN: $([ -n "${OP_SERVICE_ACCOUNT_TOKEN:-}" ] && echo ✅ || echo ❌)"
     echo "  - op whoami:               $(op whoami >/dev/null 2>&1 && echo ✅ || echo ❌)"
     local v
-    v="$(op item get "$item" --vault claude-code-secrets --fields credential --reveal 2>&1 || true)"
+    v="$(op item get "$item" --vault aandu7k25tuk5sjyfbtih2bcyq --fields credential --reveal 2>&1 || true)"
     if [ -z "$v" ]; then
       echo "  - op read credential:      ❌ 空値（vault item の field 未投入の可能性）"
     elif echo "$v" | grep -qi "error\|not found"; then
@@ -137,7 +137,7 @@ resolve_xai_api_key() {
   if [[ -n "${OP_SERVICE_ACCOUNT_TOKEN:-}" ]] && command -v op >/dev/null 2>&1; then
     local op_value
     # op item get は括弧入り title でも動作（op read の op:// 参照は括弧 NG）
-    if op_value="$(op item get 'Grok API Key (Template)' --vault claude-code-secrets --fields credential --reveal 2>/dev/null)" && [[ -n "$op_value" ]]; then
+    if op_value="$(op item get 'Grok API Key (Template)' --vault aandu7k25tuk5sjyfbtih2bcyq --fields credential --reveal 2>/dev/null)" && [[ -n "$op_value" ]]; then
       export XAI_API_KEY="$op_value"
       return 0
     fi

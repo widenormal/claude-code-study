@@ -30,7 +30,7 @@ import sys
 import urllib.request
 import urllib.error
 
-VAULT, ITEM = "claude-code-secrets", "OpenRouter Fusion"
+VAULT, ITEM = "aandu7k25tuk5sjyfbtih2bcyq", "OpenRouter Fusion"
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-4o-mini"
 # Tier0生データ送信の環境オプトイン（既定 未設定＝生ブロック）。詳細は上部 docstring。

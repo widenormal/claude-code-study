@@ -17,7 +17,7 @@ op:// ID 参照テンプレ（非 secret。解決済みの secret 値は含ま�
 子プロセスの env に **メモリ注入のみ**（平文 .env をディスクに残さない）
 ```
 
-- **真実源**: 1Password vault `claude-code-secrets`。値はここだけに存在する。
+- **真実源**: 1Password vault `claude-code-secrets（ID: aandu7k25tuk5sjyfbtih2bcyq）`。値はここだけに存在する。
 - **認証**: `OP_SERVICE_ACCOUNT_TOKEN`。CI は GitHub Actions Secrets、ローカルは env / launchd 経由。
   個人アカウント（デスクトップアプリ＋生体認証）経路は ssh / cron / バックグラウンドでは使えない
   → 「[対話環境と非対話環境の違い](#対話環境と非対話環境の違い重要)」節。

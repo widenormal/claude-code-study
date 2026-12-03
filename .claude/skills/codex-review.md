@@ -147,7 +147,7 @@ fresh context の別モデルが検品する。
 
 ## 認証
 
-- 1Password Vault: `claude-code-secrets` / Item: `OpenAI API Key` / field: `credential`
+- 1Password Vault: `claude-code-secrets（ID: aandu7k25tuk5sjyfbtih2bcyq）` / Item: `OpenAI API Key` / field: `credential`
   （旧記載の `OpenAI API Key (Template)` は誤り。vault の実 title に合わせ 2026-07-14 修正）
 - ローカル env 直接: `OPENAI_API_KEY`
 

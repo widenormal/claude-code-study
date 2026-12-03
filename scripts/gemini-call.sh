@@ -19,7 +19,7 @@ diag_and_die() {
     echo "  - OP_SERVICE_ACCOUNT_TOKEN: $([ -n "${OP_SERVICE_ACCOUNT_TOKEN:-}" ] && echo ✅ || echo ❌)"
     echo "  - op whoami:               $(op whoami >/dev/null 2>&1 && echo ✅ || echo ❌)"
     local v
-    v="$(op item get "$item" --vault claude-code-secrets --fields credential --reveal 2>&1 || true)"
+    v="$(op item get "$item" --vault aandu7k25tuk5sjyfbtih2bcyq --fields credential --reveal 2>&1 || true)"
     if [ -z "$v" ]; then
       echo "  - op read credential:      ❌ 空値（vault item の field 未投入の可能性）"
     elif echo "$v" | grep -qi "error\|not found"; then
@@ -45,7 +45,7 @@ fi
 # OP 経由で直接 credential を読みに行く（.env.gemini が無くても動く）
 # op item get は括弧入り title でも動作（op read の op:// 参照は括弧 NG）
 if [ -n "${OP_SERVICE_ACCOUNT_TOKEN:-}" ] && command -v op >/dev/null 2>&1; then
-  K="$(op item get 'Gemini API Key (Template)' --vault claude-code-secrets --fields credential --reveal 2>/dev/null || true)"
+  K="$(op item get 'Gemini API Key (Template)' --vault aandu7k25tuk5sjyfbtih2bcyq --fields credential --reveal 2>/dev/null || true)"
   if [ -n "$K" ]; then
     export GEMINI_API_KEY="$K"
     exec gemini "$@"

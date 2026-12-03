@@ -53,7 +53,7 @@ codex login   # ChatGPT Team サブスクでログイン、追加課金なし
 ```bash
 # 1Password に Anthropic API キーを保存（既存運用に合わせる）
 # 2. ~/.zshrc に追記:
-export LLM_HUB_ANTHROPIC_KEY="$(op read 'op://claude-code-secrets/Anthropic API Key/credential' 2>/dev/null)"
+export LLM_HUB_ANTHROPIC_KEY="$(op read 'op://aandu7k25tuk5sjyfbtih2bcyq/Anthropic API Key/credential' 2>/dev/null)"
 
 # Claude Code 自身のサブスク認証への副作用回避のため LLM_HUB_ 接頭辞を使用
 ```

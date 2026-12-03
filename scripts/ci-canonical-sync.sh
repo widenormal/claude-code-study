@@ -14,7 +14,7 @@
 set -uo pipefail
 
 # ---- 設定（env で上書き可） ---------------------------------------------------
-VAULT="${CI_CANON_VAULT:-claude-code-secrets}"
+VAULT="${CI_CANON_VAULT:-aandu7k25tuk5sjyfbtih2bcyq}"
 PAT_ITEM="${CI_CANON_PAT_ITEM:-GitHub PAT (CI canonical read)}"   # fine-grained read-only PAT
 CANON_REPO="${CI_CANON_REPO:-5co-hub/template}"
 CANON_SUBDIR="${CI_CANON_SUBDIR:-5co-CI-kit}"

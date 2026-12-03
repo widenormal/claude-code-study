@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-VAULT="claude-code-secrets"
+VAULT="aandu7k25tuk5sjyfbtih2bcyq"
 ITEM="Brave Search API Key"
 
 QUERY=""

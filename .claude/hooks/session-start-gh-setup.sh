@@ -112,14 +112,14 @@ log "認証: 1Password から PAT 取得を試行..."
 # (learnings/insights.md 2026-05-04「op default 空 field に引きずられる罠」参照)
 PAT=""
 if command -v jq >/dev/null 2>&1; then
-  PAT="$(op item get 'GitHub PAT (Template)' --vault claude-code-secrets --format=json --reveal 2>/dev/null \
+  PAT="$(op item get 'GitHub PAT (Template)' --vault aandu7k25tuk5sjyfbtih2bcyq --format=json --reveal 2>/dev/null \
     | jq -r '.fields[] | select(.label == "credential" and (.value // "") != "") | .value' 2>/dev/null \
     | head -n 1)"
 fi
 
 # jq 未導入リポ向けフォールバック
 if [ -z "$PAT" ]; then
-  PAT="$(op item get 'GitHub PAT (Template)' --vault claude-code-secrets --fields credential --reveal 2>/dev/null)"
+  PAT="$(op item get 'GitHub PAT (Template)' --vault aandu7k25tuk5sjyfbtih2bcyq --fields credential --reveal 2>/dev/null)"
 fi
 
 if [ -z "$PAT" ]; then
