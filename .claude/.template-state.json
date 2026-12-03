@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "template_version": "2026.12.8",
-  "released_at": "2026-11-23",
-  "source_revision": "4b3ebe89f8ff721c998f3a2a858e471f708b638e",
+  "template_version": "2026.12.10",
+  "released_at": "2026-12-03",
+  "source_revision": "9d3f3c5bd227f9c4582f23f402402f902d0df482",
   "target": "github",
-  "managed_content_digest": "sha256:72a5475fe5da95d10783bb4ee881c0421b87fdf28091be45ccb58615b0cde619",
+  "managed_content_digest": "sha256:7c7afe8d1b0b508567a7643d63b200b21d044b673afd07664ea20af554814f14",
   "files": {
     ".claude/commands/mm.md": "a07a3f25eaef9cd5e31d20731068e1110b040a74c6b756fce4c944a1bdb091b0",
     ".claude/hooks/block-personal-info.sh": "9d0b4742544a14da8e35451bb62fa59861dbd9def866795ce37f626863babf80",
@@ -41,7 +41,7 @@
     ".claude/skills/ci-weekly-deck/scripts/extract_deck_data.py": "68b0d2e1c6a0cf67180c70c677462f131a291cedd7886f16af88b957ca77c0e2",
     ".claude/skills/ci-weekly-deck/scripts/sample_data.py": "c6e063a0f488fefbd1975694ed160cba4bd461d5998a8afc23edc2473b7ac2f7",
     ".claude/skills/codex-review.md": "f22adba050636d2c4b80b986f428f08af94fe51a2b23a7dd9b706734c44cd698",
-    ".claude/skills/create-brand.md": "8f555a3175aa5ababf59d8a5cd35a0d6582461f3268b8480e07b3d910911df0d",
+    ".claude/skills/create-brand.md": "f5b86bbe82d14c2cf7cc06a2c81815075f861855ee436497dc2411d76fb26dfb",
     ".claude/skills/drive-eco-access.md": "1a2868dc61992f08c7270490df0ce80671c9d8331601a4f352ceabe48c6b3192",
     ".claude/skills/framework-recommend/SKILL.md": "d77747fbc6ebb098ae46050456fdd89b1f7719a699ff89ab43098a44631df06f",
     ".claude/skills/llm-router.md": "be93f0072783775367b7ef2f7564123a1317a0bd73130499a67f98417d1def82",
@@ -510,14 +510,14 @@
     "docs/SLIDE-md/SLIDE-md-5co/sample.html": "821c653e89330c3ef4cf47cc2dd98450dfca0d72dff593c202490ac70a7440b6",
     "docs/agents/AGENTS.md": "51716eabe1d49d3bc74d3c23c60d83677546189748590af74c78a740c82474e3",
     "docs/agents/README.md": "f75c7c01942347f073c6b1036dd663e043b42ef064bba210e8e3687df5197602",
-    "docs/agents/rules/2026-11-14_handoff-by-file.md": "9f9bdeb5dfd2e8144065ca56e51ea03ef96c2b2f67747a6be11ac1a9581e6b8f",
+    "docs/agents/rules/2026-11-14_handoff-by-file.md": "0dc6f5ecae1326d86f76c4f9ede17e1585ec4b74fd208322851d2b6491ffffbc",
     "docs/agents/rules/2026-11-15_grok-minimal-multillm.md": "1be75392ae32e92675ce2b15054cf4e0b4982f3e67b18133d23b0236637eaef2",
     "docs/agents/rules/2026-11-15_llm-tag-suffix.md": "997fff0f9d1fc21411c7b57137ac8e2e868d8d5e9739f87aa88fd7bddfe5f21f",
     "docs/agents/rules/2026-11-16_builder-owns-secrets-and-delivery.md": "a5eeedd0d0d7ed3ee9c5dd78b1c691464b64d9592084090e9f7f4a86eeb61fbd",
     "docs/agents/rules/2026-11-16_codex-progress-file.md": "afdc76709757a1b0e69f74bd123d238b0dd7e2b74f66928df2571d5cc6ca19f2",
-    "docs/agents/rules/2026-11-16_context-layer1-common.md": "4c87766b0ce935b45516d9a070ce2bf15bc91a36d4780af2d12e2345d95332d2",
+    "docs/agents/rules/2026-11-16_context-layer1-common.md": "05abcc915e1dd0141a95202fa585a8f32f05fe77abf6dd0eab78015638f7ebd2",
     "docs/agents/rules/2026-11-16_handoff-context-layers_SKILL.md": "a10c2e00136d9a7a5ef7a1cd15e1e45eb66d0eacaaceb5137e0b98a3089e2665",
-    "docs/agents/rules/2026-11-16_llm-context-layers.md": "36c7afacb9b06f83f18d7af4f01989d9c522d6bb294f16e410e8a252ed74bbf6",
+    "docs/agents/rules/2026-11-16_llm-context-layers.md": "ca3ebf688db7d461b36712b095da0f073d902ad4063c79946f84ca60c5231dbe",
     "docs/agents/rules/2026-11-16_no-silent-stall.md": "32de3f4e1bd548123e66fefaebc04e490c8902b92a4fabfeda2875e6db166932",
     "docs/agents/rules/2026-11-16_repo-AGENTS-snippet.md": "696dbeb45f674bea04edfff35a5e19d6da8bfd2eef5e96986140974b57600451",
     "docs/agents/rules/2026-11-17_bulk-bot-query.md": "68088a23b55bdb7e64099490beddf18ee2ae9dd5748075ae97033ece2eb85959",
@@ -540,6 +540,7 @@
     "scripts/ci-canonical-sync.sh": "8330afe9401b445007943697a8ca12fd56a15fd21da621245421c9fe32dc5728",
     "scripts/ci_pattern_adapter.py": "7398b23af26d963b467218f0681188c244d7183056ea9a5d8d4918311f8063b8",
     "scripts/codex-call.sh": "61bcbe76c50cd05a73f170fb471bd7133c7422e1805c7a750a330206eee24856",
+    "scripts/decisions-tool.sh": "a09ef626f84da11e5ce35017d627909865b264c07cdf407bc25275ca08f493c8",
     "scripts/framework_recommend.py": "bf65e29e25d8c623e4267dfb62c4f1ad45e9549ad4cad50f54ea086e1a2be72c",
     "scripts/gemini-call.sh": "093dd625532652185a10005ba70faa14c20b807b8916514f4ca3612e2fe49087",
     "scripts/gen-env-ref.sh": "b12e0ac0c3ada5e2a0c93f8de66cd04ac43f508bb1c32c3f4b77fdf73a389831",
@@ -554,6 +555,6 @@
     "scripts/openrouter.py": "89732ec7f03cf787a0912eae5b917e8336a063b633d4bdab331217371805a7a2",
     "scripts/qwen-call.sh": "094edfb978ee4b459e1fccf4ee19e486def37c396494693605f7da574fe5d442",
     "scripts/x-search.sh": "f5115d600b6c545ceda79120b3123460de737812b6265e30d9c48d159ba71363",
-    "template-manifest.json": "bf7e3dcbf07e96ec35c964119afdf14bf90aca87b4bdf7af5fca32aa3a885827"
+    "template-manifest.json": "c33cc8f86bec98d96eeaaf47d1cbe6a10c0d919dc5451cf858f5f9fa35eba1ff"
   }
 }
