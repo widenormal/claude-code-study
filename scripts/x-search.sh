@@ -42,7 +42,7 @@ fi
 # ── Bearer Token 解決（env > op） ──
 if [ -z "${X_BEARER_TOKEN:-}" ]; then
   if [ -n "${OP_SERVICE_ACCOUNT_TOKEN:-}" ] && command -v op >/dev/null 2>&1; then
-    X_BEARER_TOKEN="$(op item get 'X Bearer Token' --vault claude-code-secrets --fields credential --reveal 2>/dev/null || true)"
+    X_BEARER_TOKEN="$(op item get 'X Bearer Token' --vault aandu7k25tuk5sjyfbtih2bcyq --fields credential --reveal 2>/dev/null || true)"
   fi
 fi
 if [ -z "${X_BEARER_TOKEN:-}" ]; then

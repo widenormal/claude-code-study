@@ -1,7 +1,7 @@
 #!/bin/bash
 # gen-env-ref.sh — secrets.map から「op:// ID 参照テンプレート」を生成する（非 secret 出力）
 #
-# 単一の真実源 1Password vault "claude-code-secrets" を前提に、
+# 単一の真実源 1Password vault "claude-code-secrets（ID: aandu7k25tuk5sjyfbtih2bcyq）" を前提に、
 # 人間が書いた論理名→item title マップを、安定して解決できる **item ID 参照** へ変換する。
 # 出力は op:// 参照だけで **解決済み secret 値は一切含まない**（ディスクに平文 secret を残さない）。
 #
@@ -22,7 +22,7 @@ set -uo pipefail
 
 MAP="ci/secrets/secrets.map"
 STRICT=""
-VAULT="${VAULT:-claude-code-secrets}"
+VAULT="${VAULT:-aandu7k25tuk5sjyfbtih2bcyq}"
 
 while [ $# -gt 0 ]; do
   case "$1" in

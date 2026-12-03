@@ -57,7 +57,7 @@ diag_and_die() {
     echo "  - OP_SERVICE_ACCOUNT_TOKEN: $([ -n "${OP_SERVICE_ACCOUNT_TOKEN:-}" ] && echo ✅ || echo ❌)"
     echo "  - op whoami:               $(op whoami >/dev/null 2>&1 && echo ✅ || echo ❌)"
     local v
-    v="$(op item get "$item" --vault claude-code-secrets --fields credential --reveal 2>&1 || true)"
+    v="$(op item get "$item" --vault aandu7k25tuk5sjyfbtih2bcyq --fields credential --reveal 2>&1 || true)"
     if [ -z "$v" ]; then
       echo "  - op read credential:      ❌ 空値（vault item の field 未投入の可能性）"
     elif echo "$v" | grep -qi "error\|not found"; then
@@ -76,7 +76,7 @@ resolve_key() {
     return 0
   fi
   if [ -n "${OP_SERVICE_ACCOUNT_TOKEN:-}" ] && command -v op >/dev/null 2>&1; then
-    OPENAI_API_KEY="$(op read 'op://claude-code-secrets/OpenAI API Key/credential' 2>/dev/null || true)"
+    OPENAI_API_KEY="$(op read 'op://aandu7k25tuk5sjyfbtih2bcyq/OpenAI API Key/credential' 2>/dev/null || true)"
     if [ -n "$OPENAI_API_KEY" ]; then
       export OPENAI_API_KEY
       return 0

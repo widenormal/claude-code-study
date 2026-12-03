@@ -47,7 +47,7 @@ from pathlib import Path
 
 # 接続経路: TypeSafe 直接 API を優先し、使えないとき（鍵なし・通信失敗・応答不正）は OpenRouter 経由へ。
 # 2026-09-28 の実測（81 件）で品質・速度・費用は同等。直接は事業者が 1 社少なく、版を固定でき、上限 64k（決定: decisions.md）
-VAULT = "claude-code-secrets"
+VAULT = "aandu7k25tuk5sjyfbtih2bcyq"
 ROUTES = [
     # (経路名, エンドポイント, モデル, 鍵の環境変数, 1Password の項目名)
     ("direct", "https://api.typesafe.ai/v1/systemone",

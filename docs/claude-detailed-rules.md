@@ -54,7 +54,7 @@
    プラン・更新日を記載（推測で書かない。不明なら「未確認・要管理者確認」と明記）
 2. **認証方式と場所**: OAuth はリモートセッションで完了できない＝各メンバーの初回認証は
    ローカル対話セッション（/mcp → Authenticate）。API key 方式なら 1Password
-   `claude-code-secrets` へ登録し op 経由で解決（R3: 登録前に既存 key の棚卸し）
+   `claude-code-secrets（ID: aandu7k25tuk5sjyfbtih2bcyq）` へ登録し op 経由で解決（R3: 登録前に既存 key の棚卸し）
 3. **導入後**: 疎通を実測してから完了報告（自己検証ルール2）。決定と根拠は decisions.md へ
 
 ## スキル運用

@@ -19,7 +19,7 @@
 
 set -euo pipefail
 
-VAULT="claude-code-secrets"
+VAULT="aandu7k25tuk5sjyfbtih2bcyq"
 ITEM_CANDIDATES=("OpenRouter Fusion" "OpenRouter API Key (Template)" "OpenRouter API Key" "OpenRouter")
 
 # モデル既定値は llm-models.conf（正データ・申請制で自動更新）から解決

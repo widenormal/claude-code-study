@@ -53,7 +53,7 @@
 ## 導入の前提（運用側で実施）
 
 1. GitHub で **fine-grained・read-only（Contents: Read / 対象 `5co-hub/template`）の PAT** を発行。
-2. 1Password vault `claude-code-secrets` の item **`GitHub PAT (CI canonical read)`**（field `credential`）へ投入。
+2. 1Password vault `claude-code-secrets（ID: aandu7k25tuk5sjyfbtih2bcyq）` の item **`GitHub PAT (CI canonical read)`**（field `credential`）へ投入。
 3. 各社員端末のローカル設定に `OP_SERVICE_ACCOUNT_TOKEN`（sa-common）を設定。
 4. template をマージ後 `sync-derived-repos.sh` で派生リポへ伝播。
 
