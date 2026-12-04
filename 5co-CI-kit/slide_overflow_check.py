@@ -74,7 +74,7 @@ window.addEventListener('load', () => {
       if (el.getBoundingClientRect().right - sr > 2) out.push((i + 1) + ':clip(' + el.tagName + ')');
     });
     // 隅ロゴ幅ガード: 正準=102px（CI v2・V3実デッキ準拠）。表紙(cover)の cf-logo は除外。
-    const lg = s.querySelector('svg.corner, .corner-logo, .hd, svg.cc-logo, .lockup');
+    const lg = s.querySelector('button.corner, svg.corner, .corner-logo, .hd, svg.cc-logo, .lockup');
     if (lg && !s.matches('.cover-full, .cover-card')) {
       const w = Math.round(lg.getBoundingClientRect().width);
       if (w > 112) logo.push((i + 1) + ':' + w + 'px');
