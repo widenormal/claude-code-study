@@ -21,3 +21,15 @@ html.ci-static .ci-hb-canvas{opacity:1!important;transition:none!important;}
 /* Flex wrapper now owns the legacy header top offset. */
 .slide.ci-hb-on > .hdr-row{margin-top:-30px;}
 .slide.ci-hb-on > .hdr-row .hdr{margin-top:0;margin-bottom:0;}
+
+/* Body Oracle controls: transparent on white, dark and pale-strong slides. */
+.slide.ci-hb-on button.corner{padding:0;border:0;border-radius:0;background:transparent;
+ appearance:none;font:inherit;line-height:0;cursor:pointer;}
+.slide.ci-hb-on button.corner:disabled{cursor:default;opacity:1;}
+.slide.ci-hb-on button.corner:focus:not(:focus-visible){outline:none;}
+.slide.ci-hb-on button.corner:focus-visible{outline:2px solid var(--ink,#101820);outline-offset:4px;}
+.slide.ci-hb-on.dark button.corner:focus-visible,
+.slide.ci-hb-on.pale-strong button.corner:focus-visible{outline-color:currentColor;}
+.slide.ci-hb-on button.corner > svg{position:static;inset:auto;width:100%;max-width:none;
+ height:auto;display:block;fill:currentColor;}
+@media print{.slide.ci-hb-on button.corner{outline:none!important;}}

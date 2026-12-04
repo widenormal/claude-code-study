@@ -24,3 +24,15 @@
 アクセント線は行の外に残し、帯の下端測定は従来どおり。エンジンJSと `.cf-corner` は変更しない。
 移行手順・余白解除・旧digest再注入は `SLIDE_DESIGN_GUIDELINES.md`「本文ヘッダーのロゴ中央揃え」を参照。
 出典：若松さん決定 採用経由（2026-11-19 16:42 JST）。
+
+## v3.21.5 提案：本文ロゴで一括停止・再生
+本文右上のロゴをクリック、またはフォーカスして Enter／Space を押すと、全ページのOracleヘッダーを一括で停止／再生する。
+印刷・prefers-reduced-motion: reduce・#static・html.ci-static では静止し、ボタンは disabled。印刷前に手動停止していれば印刷後も停止を保つ。
+既存の svg.corner は取り付け時に一度だけ button.corner で包む。表紙の .cf-corner と ciBoid は対象外。
+既存デッキへの反映は再ビルド、または埋め込んだヘッダーJSと対応CSSの更新が必要。
+出典：若松さん 2026-12-04 t776u。v3.21.4（#1417）の次の版として提案、採番は榊さん判断。
+
+用語一覧（言葉／意味／出典）
+- Oracle／数字背景／5co-CI-kit/CI_KICKOFF.md
+- 本文ヘッダー／本文上部の数字の帯と見出し／5co-CI-kit/cover_motion/depth/HEADER_MOTION_HANDOFF.md
+- 一括停止・再生／本文ロゴで全ページの帯を操作／若松さん 2026-12-04 t776u

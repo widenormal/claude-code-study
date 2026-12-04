@@ -186,7 +186,7 @@ table.sk col.grpA{background:var(--crystal-25);}table.sk col.grpB{background:var
 .hdr .nl-logo{height:34px; width:auto; display:block;}
 .hdr .kicker{margin:0;}
 /* ヘッダー右上の5coロゴ：左ブロックと天地を揃える＝上端15mm（CI64px上書き） */
-svg.corner{width:102px; top:15mm; right:50px; height:auto;}
+svg.corner, button.corner{width:102px; top:15mm; right:50px; height:auto;}
 /* 横長NatureLabロゴは cf-logo 既定32mm では極小→拡大（表紙で適正サイズ） */
 .cover-full .cf-logo{width:62mm; top:20mm;}
 .cover-full .cf-logo img{width:100%; display:block;}

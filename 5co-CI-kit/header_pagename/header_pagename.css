@@ -17,4 +17,4 @@ section.slide.ci-hpn:has(> h2.title[data-ci-tk-orig]) > .hdr > .hdr-psep{display
 /* 5co ロゴ（svg.corner・既定 top 15mm＝57〜130px）は、見出しが1段減って本文の開始が 119px に上がると要点帯（.gist）と重なる
    （check_fixed_overlap.py FIXED-OVERLAP 11px）。重なる位置にだけ動かす方針で、ci-hpn のページは top 36px（36〜109px・本文と 10px 空く）。
    大きさ・右位置は不変。ページごとに位置がばらつかないよう ci-hpn の全ページで同じ値 */
-section.slide.ci-hpn > svg.corner{top:36px;}
+section.slide.ci-hpn > :is(svg,button).corner{top:36px;}
