@@ -142,6 +142,9 @@ agmsg-box history "" 20                       # 履歴
 - 食い違う決定を見つけたら上書きせず、両方に `[食い違い YYYY-MM-DD]` の印を付ける。どちらを残すかは若松さんに確かめる。
 
 ## (f) 決まりの正本（索引）
+
+- 前の状態に戻さないための3点：[正本](rules/2026-12-02_regression-prevention.md)
+- 決定履歴の書き方：[正本](rules/2026-12-03_decision-history-format.md)
 - ①全Bot共通の索引（詳細の正本はここからたどる。本文はここに複製しない）：
   `/workspace/knowledge/agents/rules/2026-11-16_context-layer1-common.md`
 - 取り次ぎの手順（必須スキル `handoff-context-layers`。回し先の選定は `grok-minimal-multillm`）：

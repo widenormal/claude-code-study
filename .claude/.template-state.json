@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "template_version": "2026.12.13",
+  "template_version": "2026.12.14",
   "released_at": "2026-12-04",
-  "source_revision": "fa66ac5d7a4f8b50bd171e4e8b1545444b35c66d",
+  "source_revision": "60d730f10478f768f174395d1d17db815bb02dec",
   "target": "github",
-  "managed_content_digest": "sha256:6a13e8353c678ef676169b791787093a39d6a2b722cae2c504a2cbf34c05b978",
+  "managed_content_digest": "sha256:2f9d0227ad9cfac8cb21daebdc22e0ec5a1a448cee8e5956bd03ed113b7927ec",
   "files": {
     ".claude/commands/mm.md": "a07a3f25eaef9cd5e31d20731068e1110b040a74c6b756fce4c944a1bdb091b0",
     ".claude/hooks/block-personal-info.sh": "9d0b4742544a14da8e35451bb62fa59861dbd9def866795ce37f626863babf80",
@@ -508,14 +508,14 @@
     "docs/SLIDE-PATTERN/SLIDE-PATTERN-waterfall-bridge-chart/SLIDE-PATTERN-waterfall-bridge-chart.md": "b28233181ed720ae448f8ec3ea904033aa6c1923b553cd997b7ae72fb0f481ba",
     "docs/SLIDE-md/SLIDE-md-5co/SLIDE.md": "8291403ca811e3e6afc526a47fcd1cd3052c2eef2cb6cb58665f433b33ff2f8c",
     "docs/SLIDE-md/SLIDE-md-5co/sample.html": "821c653e89330c3ef4cf47cc2dd98450dfca0d72dff593c202490ac70a7440b6",
-    "docs/agents/AGENTS.md": "51716eabe1d49d3bc74d3c23c60d83677546189748590af74c78a740c82474e3",
+    "docs/agents/AGENTS.md": "bcc06369b4637bada3f1b08417c83247e07e0db89c5eb055e193373af9521aa1",
     "docs/agents/README.md": "f75c7c01942347f073c6b1036dd663e043b42ef064bba210e8e3687df5197602",
     "docs/agents/rules/2026-11-14_handoff-by-file.md": "0dc6f5ecae1326d86f76c4f9ede17e1585ec4b74fd208322851d2b6491ffffbc",
     "docs/agents/rules/2026-11-15_grok-minimal-multillm.md": "1be75392ae32e92675ce2b15054cf4e0b4982f3e67b18133d23b0236637eaef2",
     "docs/agents/rules/2026-11-15_llm-tag-suffix.md": "997fff0f9d1fc21411c7b57137ac8e2e868d8d5e9739f87aa88fd7bddfe5f21f",
     "docs/agents/rules/2026-11-16_builder-owns-secrets-and-delivery.md": "a5eeedd0d0d7ed3ee9c5dd78b1c691464b64d9592084090e9f7f4a86eeb61fbd",
     "docs/agents/rules/2026-11-16_codex-progress-file.md": "afdc76709757a1b0e69f74bd123d238b0dd7e2b74f66928df2571d5cc6ca19f2",
-    "docs/agents/rules/2026-11-16_context-layer1-common.md": "05abcc915e1dd0141a95202fa585a8f32f05fe77abf6dd0eab78015638f7ebd2",
+    "docs/agents/rules/2026-11-16_context-layer1-common.md": "36df1d997aeb04e26068f007b6995ee0d9c74b47870fbf15566434ceeda13b1f",
     "docs/agents/rules/2026-11-16_handoff-context-layers_SKILL.md": "a10c2e00136d9a7a5ef7a1cd15e1e45eb66d0eacaaceb5137e0b98a3089e2665",
     "docs/agents/rules/2026-11-16_llm-context-layers.md": "ca3ebf688db7d461b36712b095da0f073d902ad4063c79946f84ca60c5231dbe",
     "docs/agents/rules/2026-11-16_no-silent-stall.md": "32de3f4e1bd548123e66fefaebc04e490c8902b92a4fabfeda2875e6db166932",
@@ -526,7 +526,9 @@
     "docs/agents/rules/2026-11-24_t3-harness-relay.md": "f68e0763b7d34528a84c86906bd88a0605c4663885ddd112c27f382b770f7813",
     "docs/agents/rules/2026-11-26_workforce-pillars-guard.md": "3f5dde026fb75c85df8e31392e5807086b969bb4401ff7f9f50877b65d114687",
     "docs/agents/rules/2026-11-27_workforce-pillars-enforce.md": "ad33656af245f71137b82b0e9dd469b6851ac195b53b3a0d1ed893312b4f20d1",
+    "docs/agents/rules/2026-12-02_regression-prevention.md": "0c76193f6c308af70039926cce431b3ca32e97e28a8f6e0c871a33715c2b7f58",
     "docs/agents/rules/2026-12-02_usage-as-investment.md": "3b020d0b414723873d4108dc46f4cc4e80ce125cfe98df156bc6efb1129429c5",
+    "docs/agents/rules/2026-12-03_decision-history-format.md": "7b43728749ae40bdd1b04fca74d1e3567d67b5e78e4d48aa305d827aaaa777e8",
     "docs/agents/templates/handoff-task.template.md": "ffba215c0aba513f8ec528c43f9e0e0311862b4bf1f0b464650f9ce652606d01",
     "docs/agents/templates/worker-preamble.md": "145a9553f5329be1a0c444811f954b31885192439cf5c2fd7525ebe0c145bf8b",
     "docs/ci-canonical-bootstrap.md": "30c77f26cede78378b67118310948b4fc4d6e7a1bb5f1bb0f0fefdb705344e4d",
@@ -555,6 +557,6 @@
     "scripts/openrouter.py": "89732ec7f03cf787a0912eae5b917e8336a063b633d4bdab331217371805a7a2",
     "scripts/qwen-call.sh": "094edfb978ee4b459e1fccf4ee19e486def37c396494693605f7da574fe5d442",
     "scripts/x-search.sh": "f5115d600b6c545ceda79120b3123460de737812b6265e30d9c48d159ba71363",
-    "template-manifest.json": "7e1f480546e72bc644c7feb85ef9c71fe2f05550a54d045c70d835ba7280d2c9"
+    "template-manifest.json": "a585908cf7f962b7cbe121ac6461a9715bcb07216eacd0c562e8d5ed7dae20c7"
   }
 }
