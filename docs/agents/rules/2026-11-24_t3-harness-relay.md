@@ -62,6 +62,7 @@
 
 - Claude プロバイダに頼む作業（長文、設計、レビュー）。Claude プロバイダは利用可を確認済み。
 - Antigravity プロバイダ（モデル `gemini-4-carbon`、effort low）に頼む作業（公開情報の難しい調査、長文の照合、難しい設計の下書き）。GUI でのサインイン後に利用可を確認済み。
+- **照合・相談・点検の案件では、この Antigravity 行は「回してよい先」ではなく必須1系統として扱う**（2026-12-06 06:21 JST 若松さん決定。回し先の正本は `2026-11-15_grok-minimal-multillm.md`。この正本が決めるのは起動経路だけ）。入れる Gemini は **Gemini 4 Neon をメイン**とし、**Neon が使えないときは Gemini 4 Carbon の high** で代わりにする。T3 で動作確認済みなのは下の表のとおり `thought_level=low` だけで、Neon も Carbon の high も T3 では**未確認**（§10-16 は未決。確認できていないものを確認済みとして書かない）。T3 が起動しない・応答しない・エラーで止まる・そのモデルを拒否するときは、既存どおり（§4.0・§4.2・§6.2）CLI の `agy` に落とし、理由を `progress.md` に1行書く。Rutzbo の AI-shelpha の起動ガード（launch-guard）に Neon の3つを足す作業は須藤 航@tw0 が行う（2026-12-06 06:24 JST 若松さん決定）。足し終わるまでは Carbon high で代わりにする。この正本は起動ガードとフックに触らない（§8-3）。`gemini-4-neon-xhigh` はこの決定に含まれないので使わない。Shelpha のデータの範囲は広げない（§4.3 のまま）。
 - **Codex プロバイダに頼む作業（コード修正、テスト、差分）。第一候補は `--provider codex --model gpt-6-astra --option reasoningEffort=low`。**2026-11-27 13:12 JST の再試験で `reasoningEffort=low` だけ通ることを確認（`effort` と `thought_level` は拒否）。ただし T3 CLI が拒否するモデルがあるため、下の例外を守る（§4.2）。
 - 起動の形（確認済み。AGENTS.md のあるフォルダで実行し、`--provider` と `--model` は必ず一緒に指定する）：
 
@@ -205,6 +206,7 @@
 1. T3 Connect と Publish を使わない。
 2. テレメトリをオンにしない（オフのまま）。
 3. Rutzbo の次のものに触らない：agy hooks、launch-guard、Tailscale、ファイアウォール、ポート、ルータ、ログイン項目。T3の設定作業では、`~/work/AI-shelpha` のフックや設定ファイルを変えない。Shelphaの作業で開いて使うのはよい。
+   - launch-guardが通すモデル名に限り、若松さんがその都度、Bot・場所・足すモデル名を指定して承認したときだけ、その1回に限って変更できる。承認の日時と若松さんの言葉の原文を memory/decisions.md に DEC として残す。他の項目（agyのフック、Tailscale、ファイアウォールなど）に例外はない。
 4. 「Install managed runtime」を押さない。
 5. Antigravity プロバイダの設定で、API キー・GCP プロジェクト・ロケーションを埋めない（空のまま）。binary path は Automatic、instance ID は `antigravity` のまま。
 6. 秘密の値（パスワード・APIキー・トークン・Cookie）を、指示文・`progress.md`・この種の文書・ログに書かない。1Password の参照だけ。
