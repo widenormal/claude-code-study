@@ -9,6 +9,8 @@
 
 ## 1. 決まりの正本（承認済み。各1行＋絶対パス）
 
+- 前の状態に戻さないための3点：[正本](2026-12-02_regression-prevention.md)
+- 決定履歴の書き方：[正本](2026-12-03_decision-history-format.md)
 - **全Bot共通の作業ルール本体**（目的、LLMの使い分け、呼び出し方、守ること、報告の形）
   `/workspace/knowledge/agents/AGENTS.md`
 - **取り次ぎは層ごとの独立mdで渡す**（`/workspace/handoff/` に1件1フォルダ。メッセージは場所＋結論＋依頼だけ）
