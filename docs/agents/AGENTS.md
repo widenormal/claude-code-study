@@ -98,6 +98,12 @@ cd /workspace/<作業名> && mkdir -p out
 - 上の「長い仕事の起こし方」（取り次ぎ先の完了を `sleep` で待たない）とは別の話で、打ち消さない。
 - 正本：[rules/2026-12-06_event-driven-first.md](rules/2026-12-06_event-driven-first.md)
 
+### 複数アカウントの書き込み（反映案）
+
+- 本体の `<名前>@tw0` と Duet の `<名前>@tw2` が同じリポジトリに書くとき、tw2 は main に直接書かず、`tw2/<名前>/` ブランチと `memory/inbox/` だけを使う。
+- リポジトリの `CLAUDE.md` または `AGENTS.md` に同名の節があるときは、そちらの具体名を優先する。
+- 正本：[rules/2026-12-06_multi-account-writes.md](rules/2026-12-06_multi-account-writes.md)
+
 ### 時間と出力
 - 必ず `timeout` を付ける。目安：短い問い 120秒、レビュー 600秒、コード修正 900秒。
 - 出力は `out/` のファイルに保存する。チャットには要約を5行以内で返す。
@@ -167,3 +173,4 @@ agmsg-box history "" 20                       # 履歴
 - 同 第2弾：毎回忘れない仕組み（対象版 2026.11.49。2026-11-27 08:02 JST 若松さん決定・須藤 航@tw1 経由。本文の作業はすべて書き手と別のモデルが照合〈Gemini 任意〉・入口は使えるBotだけ必須・Actions での強制は次の別PR。取り次ぎ指示文のひな形 `templates/handoff-task.template.md`・入口 `scripts/handoff-launch.sh`・別モデルの照合・自分の台帳行・切り離し検出）：`/workspace/knowledge/agents/rules/2026-11-27_workforce-pillars-enforce.md`
 - 利用料は北極星への投資。無駄なGrok作業をしない・させない。記憶の問題は自分で直す（案。2026-12-02 13:30〜13:31 JST 若松さん指示。配布は確認後）：`/workspace/knowledge/agents/rules/2026-12-02_usage-as-investment.md`
 - 外部との連携はイベント駆動（できごとが起きたら動く方式）を第一選択にする。定期チェック（ポーリング）は使えないときだけ、理由を書いて使う（反映案。2026-12-06 13:40 JST 若松さん指示。マージと配布は確認後）：`/workspace/knowledge/agents/rules/2026-12-06_event-driven-first.md`
+- 複数アカウントの書き込み。tw2 は main と memory の正本を直接書かず、`tw2/<名前>/` ブランチと `memory/inbox/<名前>@tw2/` に追記する（反映案。マージと配布は確認後。リポローカルの同名節があればそちらを優先）：`/workspace/knowledge/agents/rules/2026-12-06_multi-account-writes.md`
