@@ -35,7 +35,7 @@ Grokのバックグラウンド作業者にも本文を書かせない。本文�
 ### 照合・相談・点検には Gemini を必ず1系統入れる（2026-12-06 06:21 JST 若松さん決定）
 
 - 照合・相談・点検の案件は、上の表の割当に加えて、**Gemini を必ず1系統入れる**。Codex 実装＋Claude 照合の2系統だけで始めない。「意見が割れたときの3つ目」ではなく、最初から1系統として数える。
-- **入れる Gemini は Gemini 4 Neon をメインにする。Neon が使えないときは Gemini 4 Carbon の high で代わりにする。** 「使えないとき」には次を含む：T3 や `agy` が起動しない・応答しない・エラーで止まる、箱にそのモデルが無い、Rutzbo の起動ガード（launch-guard）がまだ Neon を通さない。`gemini-4-neon-xhigh` はこの決定に含まれないので使わない。
+- **入れる Gemini は Gemini 4 Neon をメインにする。Neon が使えないときは Gemini 4 Carbon の high で代わりにする。** 複雑な問題の検証や推計では、Neon が使えるときでも Gemini 4 Carbon の high（`gemini-4-carbon-high`）を選んでよい（2026-12-06 06:37 JST 若松さん提案、11:30 JST 指示）。「使えないとき」には次を含む：T3 や `agy` が起動しない・応答しない・エラーで止まる、箱にそのモデルが無い、Rutzbo の起動ガード（launch-guard）がまだ Neon を通さない。`gemini-4-neon-xhigh` はこの決定に含まれないので使わない。
 - Rutzbo の AI-shelpha の起動ガードに Neon の3つ（`gemini-4-neon-low` / `-medium` / `-high`）を足す作業は須藤 航@tw0 が行う（2026-12-06 06:24 JST 若松さん決定）。ほかのBotは起動ガードとフックに触らない。足し終わるまでは Carbon high で代わりにする。
 - どの Gemini に渡せるかはデータの機微度で決める（この必須1系統は、渡してよいデータの範囲を広げない。§4 のまま）。公開情報・設計の下書きは個人Ultra の `agy`（box の `HOME=/home/box/.agy-personal`。顧客・人事データは渡さない）。人事・顧客データを含む調べものは法人 Gemini（5inc.jp）だけ。補正作業で Shelpha のデータを扱うときは、例外の正本 `rules/2026-11-23_shelpha-asin-multillm-exception.md` が名指しするモデル名の完全一致の範囲で、Rutzbo の中だけ。box・OpenRouter・チャットには出さない。
 - 掛けない範囲：短い判断（Jev）だけの作業、およびコード修正のみで照合・相談・点検を含まない作業。
