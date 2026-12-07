@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "template_version": "2026.12.21",
+  "template_version": "2026.12.22",
   "released_at": "2026-12-07",
-  "source_revision": "c4c3fece96808d191f289f5cfd1224d71117af23",
+  "source_revision": "7968b89ba349ef92a2aca20c628ed8bbbdf19f6f",
   "target": "github",
-  "managed_content_digest": "sha256:5a3a3a51c5485e562c89415ff4a8875d2d1b5e7d148ccb9779c3243eb4806e06",
+  "managed_content_digest": "sha256:f9fe10285b2b1ec1a05767b7681bb89972517adba1b71ae4204720b3d68c41af",
   "files": {
     ".claude/commands/mm.md": "a07a3f25eaef9cd5e31d20731068e1110b040a74c6b756fce4c944a1bdb091b0",
     ".claude/hooks/block-personal-info.sh": "9d0b4742544a14da8e35451bb62fa59861dbd9def866795ce37f626863babf80",
@@ -16,7 +16,7 @@
     ".claude/hooks/session-start-hermes-setup.sh": "39c62523142d0775a59d5e7444bff77b9af51f424a423f87fcffab5e51a7fed1",
     ".claude/hooks/session-start-multi-llm-setup.sh": "60dc7daaa511f2217797e81dc9b7d3937b73dbe324245182b99f5d83808c264c",
     ".claude/output-styles/fable-like.md": "49a73c35ded6b0eff49478e5c776aca7d99f4e3ca3abd26139401062ad67e4ae",
-    ".claude/scripts/ci-slide-options-nudge.sh": "c45ce8c0b292c00bf2b1ad637f847d2ef5c0788a6744e0a669eb87828a7f4843",
+    ".claude/scripts/ci-slide-options-nudge.sh": "026142b71d3b4fcec03b36e394d637a4e64c58e44ea6431f5aa38c717664adfd",
     ".claude/scripts/session-claudemd-nudge.sh": "8f464b98d8587bd92070926b9cb6d75116d865b0e4f40b9d38d108d69795a179",
     ".claude/scripts/session-context.sh": "4a26912a6a93110cf2ee400e9b71cb51d8c39d611686490a86f35b1fa3148839",
     ".claude/scripts/setup-op.sh": "49d2bfd719cedeefb44c3410dbf1469e0d33e846aa746d15f8400a58fe498dff",
@@ -559,6 +559,6 @@
     "scripts/openrouter.py": "89732ec7f03cf787a0912eae5b917e8336a063b633d4bdab331217371805a7a2",
     "scripts/qwen-call.sh": "094edfb978ee4b459e1fccf4ee19e486def37c396494693605f7da574fe5d442",
     "scripts/x-search.sh": "f5115d600b6c545ceda79120b3123460de737812b6265e30d9c48d159ba71363",
-    "template-manifest.json": "6142eec9dbb9be1bfa17977a103baf8122c8164be79f2d44327d165de04183d7"
+    "template-manifest.json": "704c482ebf7009010b70626b41817049fcd7d8ff746cdfdac52f220db928fba3"
   }
 }
