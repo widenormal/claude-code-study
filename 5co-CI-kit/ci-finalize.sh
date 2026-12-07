@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
-# ci-finalize.sh — CIデッキHTMLを「フォントが揃った1台（ファイナライザ/Mac）」で最終成果物へ変換する。
+# ci-finalize.sh — CIデッキHTMLを配布前に検査し、依頼があったときだけ PDF・PPTX へ変換する。
 #
-# 方針（最堅牢・全員Mac × Adobe Fonts 前提）:
+# 既定（フラグなし・ci-options.json なし）＝**検査＋HTML**。PDF も PPTX も作らない。
+#   PDF は個別に依頼があったときだけ --pdf（配布用は若松さん承認後のみ）、PPTX は依頼があったときだけ --pptx
+#   （2026-12-07 若松さん決定「頼まれたときだけ」・PDF_OUTPUT_RULE.md）。
+#   最終ページの手元確認用 PDF ボタン（make_handout_pdf.py）も本スクリプトは作らない＝PDF 依頼時だけ別に回す。
+#
+# PDF・PPTX を作るとき（--pdf / --pptx / ci-options.json で選んだとき）の方式（全員Mac × Adobe Fonts 前提）:
 #   1) HTML → PDF（Chrome ヘッドレス印刷）。使用フォントの**サブセットがPDFへ自動埋め込み**され、
 #      どのOS・どのビューアでも忠実表示になる（Adobe Fonts も PDF 埋め込みは許諾された通常利用）。
 #   2) その PDF を scripts/html_to_pptx.py に渡し、**1スライド=1画像の PPTX** を生成（非編集＝ドリフト不可）。
@@ -13,6 +18,7 @@
 #   <デッキ名>.ci-options.json（ci_options.py write で書く）に残し、本スクリプトが読む。
 #   優先順位＝コマンドの --pdf/--no-pdf/--pptx/--no-pptx ＞ ci-options.json ＞ 既定（HTML のみ＝PDF・PPTX は出さない）。
 #   既定を HTML のみにした（2026-09-28・ユーザー指示）: PDF は作成依頼時の質問で選ばれたときだけ出す。
+#   2026-12-07 再確認: PDF は個別に依頼があったときだけ（依頼文に PDF の指定が無ければ選ばない）。
 #   PDF を出さずに PPTX だけ出すときも、PPTX は内部で一時 PDF を経由して作る（一時 PDF は残さない）。
 #   PDF・PPTX とも出さないときは検査だけ走らせ、配布物＝HTML（動く資料ならそのまま開いて使う）。
 #   PDF・PPTX は #static（組み上がった最終状態）で印刷する＝動く資料でも静止した資料として読める。
@@ -23,6 +29,9 @@
 #   - Linux ランナーで回す場合のみ同等フォントの導入が必要（基本は Mac 実行を推奨）。
 #
 # 使い方:
+#   bash 5co-CI-kit/ci-finalize.sh <deck.html>                 # 既定＝検査＋HTML（PDF・PPTX なし）
+#   bash 5co-CI-kit/ci-finalize.sh <deck.html> --pdf           # PDF の依頼があったときだけ
+#   bash 5co-CI-kit/ci-finalize.sh <deck.html> --pptx          # PPTX の依頼があったときだけ
 #   bash 5co-CI-kit/ci-finalize.sh <deck.html> [-o OUTDIR] [--pdf|--no-pdf] [--pptx|--no-pptx]
 #                                  [--options <file.json>] [--outline] [--open] [--allow-no-figs "<理由>"]
 #

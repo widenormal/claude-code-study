@@ -1,10 +1,23 @@
 #!/usr/bin/env python3
 """手元確認用 PDF（ダウンロードボタン用）を作り、HTML に埋め込む。ci-pdf-save-btn v7（取扱注意の下に同意+PDF中央・ボタン1.5×・agree-stack bottom:48・pad:320・2026-10-28）
-使い方: python3 5co-CI-kit/make_handout_pdf.py <deck.html> [...]
+
+**PDF の依頼があったときだけ使う**（2026-12-07 若松さん決定「頼まれたときだけ」・PDF_OUTPUT_RULE.md §3）。
+依頼が無いデッキでは引数なしのフル生成を回さない。取扱注意だけ入れるときは --notice-only。
+
+使い方:
+  python3 5co-CI-kit/make_handout_pdf.py <deck.html> [...]                 # PDF 依頼時：ボタン＋手元確認用 PDF＋埋め込み
+  python3 5co-CI-kit/make_handout_pdf.py --notice-only <deck.html> [...]   # 依頼なし：取扱注意だけ（PDF・埋め込み・ボタンなし）
+
+フル生成（引数なし＝明示実行した＝PDF の依頼ありとみなす・従来どおり）:
  1) 最終ページの BLOCK / STYLE / SCRIPT を v3 に差し替え（window.print() は使わない）
  2) Chrome ヘッドレスで #static を印刷→ <stem>_手元確認用.pdf（同じフォルダ）
  3) その PDF を base64 で HTML に埋め込み、ボタンは Blob ダウンロード（file:// でもメール添付でも動く）
     埋め込みが無い／失敗時は <a href=隣のPDF download> にフォールバック。
+--notice-only（v3.21.6 提案）:
+ 最終ページ中央下部に取扱注意アンバーだけを置く（.ci-agree-stack.ci-notice-only の中は .ci-conf-block だけ）。
+ 「上記に同意して」・「PDFをダウンロード」・ダウンロード用 SCRIPT・base64 埋め込みは入れない（既にあれば外す）。
+ Chrome を起動しない・PDF を作らない。隣に古い _手元確認用.pdf があっても消さない（警告だけ出す）。
+共通: 既存のブロックが無ければ最後の </section> の直前に、STYLE が無ければ </head> の直前に差し込む。
 ※ これはメール送付用の正式 PDF ではない（正式版は承認後 ci-finalize.sh --pdf）。"""
 import base64, os, re, subprocess, sys, urllib.parse
 
@@ -12,10 +25,19 @@ CONF_L1 = "複数社の機密保持契約の対象・社外秘。許可なき転
 CONF_L2 = "漏洩時は契約違反として請求・是正の対象になり得ます。使用後は必ずシュレッダーにかけてください。"
 CAP = "上記に同意して"
 
-def block(pdfname):
-    conf = ('<aside class="ci-conf-block" role="note" aria-label="取扱注意">'
+def conf_block():
+    return ('<aside class="ci-conf-block" role="note" aria-label="取扱注意">'
             '<span class="ci-conf-k">取扱注意</span>'
             f'<p class="ci-conf-body">{CONF_L1}<br>{CONF_L2}</p></aside>')
+
+
+def notice_block():
+    """PDF の依頼が無いとき：取扱注意アンバーだけ（ボタン行は置かない）。"""
+    return f'<div class="ci-agree-stack ci-notice-only">{conf_block()}</div>'
+
+
+def block(pdfname):
+    conf = conf_block()
     pdf = ('<div class="ci-pdf-save-wrap"><div class="ci-pdf-save-row">'
            f'<span class="ci-pdf-save-cap">{CAP}</span>'
            f'<a class="ci-pdf-save" href="{urllib.parse.quote(pdfname)}" download="{pdfname}" data-ci-pdf-save '
@@ -25,10 +47,12 @@ def block(pdfname):
 
 
 STYLE = """<style id="ci-pdf-save-btn-css">
-/* ci-pdf-save-btn v7 — 取扱注意の下に「上記に同意して」+PDF（中央）；ボタン1.5×；footer空き≥16px（2026-10-28） */
+/* ci-pdf-save-btn v7 — 取扱注意の下に同意キャプションとPDFボタン（中央）；ボタン1.5×；footer空き≥16px（2026-10-28） */
 :root{ --insight:#f6b44a; --insight-ink:#5a3500; --insight-line:#d97706; --insight-bg:#fdeacb; }
 /* 画面でも底を確保：agree-stack（アンバー+PDF行）全体ぶん */
 section.slide:has(> .ci-agree-stack){padding-bottom:320px;}
+/* 取扱注意だけ（PDF 依頼なし・--notice-only・v3.21.6 提案）：ボタン行が無いぶん底を詰める（印刷と同じ 180px） */
+section.slide:has(> .ci-agree-stack.ci-notice-only){padding-bottom:180px;}
 .ci-agree-stack{
   position:absolute; left:50%; bottom:48px; transform:translateX(-50%); z-index:5;
   width:min(860px, calc(100% - 72px)); box-sizing:border-box;
@@ -120,22 +144,84 @@ def chrome_pdf(html_path, pdf_path):
         os.remove(inj)
     assert os.path.getsize(pdf_path) > 10000, pdf_path
 
+STACK_RE = re.compile(r'<div class="ci-agree-stack(?: ci-notice-only)?">')
+DIV_TAG_RE = re.compile(r'<(/?)div\b[^>]*>', re.I)
+# STYLE（＋ボタン用 SCRIPT）: id付き（現行）・旧コメント付き・notice-only（SCRIPT なし）のどれでも1つ差し替える
+ASSETS_RE = re.compile(
+    r'(?:<!-- ci-pdf-save-btn v\d+[^>]*-->\s*)?<style(?: id="ci-pdf-save-btn-css")?>\s*/\* ci-pdf-save-btn v\d+.*?</style>'
+    r'(?:\s*<script>\s*/\* ci-pdf-save-btn v3:.*?</script>)?', re.S)
+EMBED_RE = re.compile(r'<script type="application/pdf;base64" id="ci-handout-pdf".*?</script>\n?', re.S)
+
+
+def div_end(s, start):
+    """s[start:] が <div で始まるとき、対応する </div> の直後の位置を返す（入れ子を数える）。
+    旧実装の正規表現 `.*?</div>\\s*</div>` は agree-stack の外側の </div> を取り残し、
+    再実行のたびに </div> が1つずつ余っていた（v3.21.6 提案で修正）。"""
+    depth = 0
+    for m in DIV_TAG_RE.finditer(s, start):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return m.end()
+    raise ValueError("agree-stack の閉じタグが見つかりません")
+
+
+def replace_stack(s, new):
+    """最終ページのブロックを new に差し替える。無ければ最後の </section> の直前に差し込む。"""
+    m = STACK_RE.search(s)
+    if m:
+        return s[:m.start()] + new + s[div_end(s, m.start()):], 1
+    # 旧形式：conf+pdf-wrap / pdf-only
+    s2, n = re.subn(
+        r'(?:<aside class="ci-conf-block"[^>]*>.*?</aside>\s*)?<div class="ci-pdf-save-wrap">.*?</div></div>',
+        lambda _m: new, s, count=1, flags=re.S)
+    if n:
+        return s2, 1
+    # 旧形式：取扱注意だけ（aside 単独）
+    s2, n = re.subn(r'<aside class="ci-conf-block"[^>]*>.*?</aside>', lambda _m: new, s, count=1, flags=re.S)
+    if n:
+        return s2, 1
+    i = s.rfind("</section>")
+    if i < 0:
+        return s, 0
+    return s[:i] + new + "\n" + s[i:], 1
+
+
+def replace_assets(s, assets):
+    """STYLE（＋SCRIPT）を差し替える。無ければ </head> の直前に差し込む（</head> は単独行のまま）。"""
+    s, n = ASSETS_RE.subn(lambda _m: assets, s, count=1)
+    if n:
+        return s, 1
+    if "</head>" in s:
+        return s.replace("</head>", assets + "\n</head>", 1), 1
+    return s, 0
+
+
+def process_notice_only(path):
+    """PDF の依頼が無いとき：取扱注意だけを置く（PDF 生成・base64 埋め込み・ボタンなし）。"""
+    d = os.path.dirname(os.path.abspath(path)); stem = os.path.basename(path)[:-5]
+    s = open(path, encoding="utf-8").read()
+    s, n1 = replace_stack(s, notice_block())
+    s, n2 = replace_assets(s, "<!-- ci-pdf-save-btn v7 notice-only -->\n" + STYLE)
+    s = EMBED_RE.sub("", s)
+    assert n1 == 1 and n2 == 1, (path, n1, n2)
+    # STYLE には .ci-pdf-save-row 等のセレクタが残る（ボタンが無ければ効かない）ため、マークアップだけを見る
+    for bad in ('class="ci-pdf-save-row"', 'class="ci-pdf-save"', 'id="ci-handout-pdf"', "ci-pdf-save-btn v3:"):
+        assert bad not in s, (path, bad)
+    open(path, "w", encoding="utf-8").write(s)
+    old = os.path.join(d, f"{stem}_手元確認用.pdf")
+    note = f"  ⚠ 前回の {old} が残っています（配布物に含めない・不要なら削除）" if os.path.exists(old) else ""
+    print(f"{path}\n  取扱注意のみ（PDF・ボタン・埋め込みなし）  HTML: {os.path.getsize(path):,} B" + ("\n" + note if note else ""))
+
+
 def process(path):
     d = os.path.dirname(os.path.abspath(path)); stem = os.path.basename(path)[:-5]
     pdfname = f"{stem}_手元確認用.pdf"; pdf = os.path.join(d, pdfname)
     s = open(path, encoding="utf-8").read()
-    # BLOCK: agree-stack 優先、なければ旧 conf+pdf / pdf-only を差し替え
-    if '<div class="ci-agree-stack">' in s:
-        s, n1 = re.subn(r'<div class="ci-agree-stack">.*?</div>\s*</div>', lambda m: block(pdfname), s, count=1, flags=re.S)
-    else:
-        s, n1 = re.subn(
-            r'(?:<aside class="ci-conf-block"[^>]*>.*?</aside>\s*)?<div class="ci-pdf-save-wrap">.*?</div></div>',
-            lambda m: block(pdfname), s, count=1, flags=re.S)
-    # STYLE+SCRIPT: id付き（現行）または旧コメント付きブロックを差し替え
-    s, n2 = re.subn(
-        r'(?:<!-- ci-pdf-save-btn v\d+ -->\s*)?<style(?: id="ci-pdf-save-btn-css")?>\s*/\* ci-pdf-save-btn v\d+.*?</style>\s*<script>\s*/\* ci-pdf-save-btn v3:.*?</script>',
-        lambda m: "<!-- ci-pdf-save-btn v7 -->\n" + STYLE + "\n" + SCRIPT, s, count=1, flags=re.S)
-    s = re.sub(r'<script type="application/pdf;base64" id="ci-handout-pdf".*?</script>\n?', "", s, flags=re.S)
+    # BLOCK: agree-stack（notice-only を含む）優先、なければ旧 conf+pdf / pdf-only / conf のみ、どれも無ければ差し込み
+    s, n1 = replace_stack(s, block(pdfname))
+    # STYLE+SCRIPT: id付き（現行）・旧コメント付き・notice-only を差し替え（無ければ </head> の直前）
+    s, n2 = replace_assets(s, "<!-- ci-pdf-save-btn v7 -->\n" + STYLE + "\n" + SCRIPT)
+    s = EMBED_RE.sub("", s)
     assert n1 == 1 and n2 == 1, (path, n1, n2)
     assert "window.print()" not in s.split("ci-pdf-save-btn v3", 1)[1]
     open(path, "w", encoding="utf-8").write(s)
@@ -147,4 +233,14 @@ def process(path):
     print(f"{path}\n  PDF: {pdf} ({os.path.getsize(pdf):,} B)  HTML: {os.path.getsize(path):,} B")
 
 if __name__ == "__main__":
-    for p in sys.argv[1:]: process(p)
+    args = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in args):
+        print(__doc__); sys.exit(0)
+    notice_only = "--notice-only" in args
+    paths = [a for a in args if a != "--notice-only"]
+    unknown = [a for a in paths if a.startswith("-")]
+    if unknown or not paths:
+        sys.exit("使い方: make_handout_pdf.py [--notice-only] <deck.html> [...]"
+                 + (f"（知らないオプション: {' '.join(unknown)}）" if unknown else ""))
+    for p in paths:
+        process_notice_only(p) if notice_only else process(p)

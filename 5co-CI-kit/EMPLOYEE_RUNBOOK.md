@@ -37,7 +37,8 @@ Mac 標準フォントで CI 通りに表示される。**PDF が欲しい場合
 
 ### ③ 正式な PPTX / Google スライドが必要な場合
 HTML を共有ドライブの **`_仕上げ待ち`** フォルダに置く（ファイル名例：`NatureLab様_2026-Www.html`）。
-→ ファイナライザ担当が変換し、**PPTX と Google スライド**を `_完成品` フォルダに返す。
+→ ファイナライザ担当が変換し（`ci-finalize.sh --pptx`）、**PPTX と Google スライド**を `_完成品` フォルダに返す。
+  Claude 側で PDF を作ってほしいときは、依頼文にそう書く（書かなければ PDF は作らない）。
 
 ## データが足りないと言われたら（入力ゲート）
 
@@ -63,14 +64,19 @@ HTML を共有ドライブの **`_仕上げ待ち`** フォルダに置く（フ
 
 ```bash
 # 前提: Mac + Google Chrome + Python3
-pip3 install pymupdf python-pptx
-# 変換（PDF＋画像PPTX を ci-out/ に生成）
+pip3 install pymupdf python-pptx   # PPTX を作るときだけ必要
+# 既定＝検査＋HTML（PDF・PPTX は作らない）
 bash 5co-CI-kit/ci-finalize.sh <デッキ.html> -o ci-out
+# PPTX / Google スライドの依頼があったときだけ --pptx を付ける
+bash 5co-CI-kit/ci-finalize.sh <デッキ.html> -o ci-out --pptx
+# PDF の依頼があったときだけ --pdf を付ける（配布用 PDF は若松さん承認後のみ）
+bash 5co-CI-kit/ci-finalize.sh <デッキ.html> -o ci-out --pdf
 ```
 
-- 生成された **PPTX を Drive にアップ → 右クリック →「Google スライドで開く」**＝Slides 版も完成（1ソースで両取り）。
-- 変換前に品質ゲートが自動で走る（はみ出し・ロゴ幅・タイトル未置換の検査）。警告が出たら HTML を修正してから配布する。
-- ゲートが OK でも、**生成された PDF を開いて目視で確認してから配布する**（＝暗黙確認）。
+- PDF は**個別に依頼があったときだけ**作る（2026-12-07 若松さん決定。正＝`PDF_OUTPUT_RULE.md`）。最終ページの「PDFをダウンロード」ボタン（`make_handout_pdf.py`）も PDF の依頼があったときだけ。取扱注意はボタンが無くても最終ページに残す（`make_handout_pdf.py --notice-only`）。
+- `--pptx` で作った **PPTX を Drive にアップ → 右クリック →「Google スライドで開く」**＝Slides 版も完成（1ソースで両取り）。
+- 品質ゲートが自動で走る（はみ出し・ロゴ幅・タイトル未置換の検査）。警告が出たら HTML を修正してから配布する。
+- ゲートが OK でも、**目視で確認してから配布する**（＝暗黙確認）。PDF を作ったときはその PDF を、作らないときは HTML（Chrome で開いた表示またはスクリーンショット）を見る。
   特に `NEAR-MISS(警告...)` の行が表示された場合は、該当箇所が窮屈に見えないか必ず見る。
 - PPTX/Slides は**1スライド=1画像（編集不可）**。文言修正は必ず HTML に戻って行い、再変換する。
 
