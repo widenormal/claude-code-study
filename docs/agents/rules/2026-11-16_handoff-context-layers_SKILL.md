@@ -29,6 +29,7 @@ description: >-
 - 続けて `/workspace/knowledge/agents/bin/launch-guard --cwd "$PWD" --prompt-file task.md` を通す（指示文が分かれていれば `--prompt-file` を本数分くり返す）。①②③のパスと合格条件の有無を見る。**当面は `WARN` でも起動は止まらない**が、送る前に足りない行を足す。足せない理由があるときは `01_message.md` か progress.md に1行で残す（2026-11-17 10:35 JST 若松さん承認。正本：`/workspace/knowledge/agents/rules/2026-11-16_llm-context-layers.md` の「起動する前に…機械で確かめる」）。
 - 送る前に、②③のあるリポジトリ（と①がGitHub管理ならその写し）で `git pull` し、mainの最新の決まりを読ませる（2026-11-16 17:20 JST 若松さん承認）。
 - ファイルを自分で読めない相手（agy、box外のLLM）には、③の該当行の**本文だけ**を貼る。①の全文は貼らない。
+  ただし Neon まとめ役（`agy -p --model gemini-4-neon-high` に `--settings` で狭い許可を渡したもの。T3 正本 §4.0-A）はファイルを読めるので、ほかの取り次ぎ先と同じく①②③をパスで渡す（2026-12-07 14:14 若松さん決定）。
 
 ## 2. 合格条件を書く
 

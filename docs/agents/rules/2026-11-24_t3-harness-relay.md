@@ -15,6 +15,7 @@
 - 更新：2026-11-24 21:31 JST（若松さん承認「ollamaを手段に加えて」。§4.4 表の「機密の大量分類・整形」通常使用に Ollama `gemma4:26b` を記入。§4.5・§10-18・§10-19 と注記を追随。`routing_rules.yaml` は未変更。配布なし）
 - 更新：2026-11-24 22:30 JST（若松さん承認。§10 の判断事項 1〜14 をすべて草案どおり承認。@tw1 への展開も承認。`_draft` を外して正本化。判断事項 15〜20 は今回の承認に含まれない＝未決のまま）
 - 更新：2026-11-26 16:50 JST（若松さん決定、須藤 航@tw1 経由。本文の作業は全Botで T3 必須、CLI は T3 が使えないときだけ。§4.0 を追加し、§3・§5.1・§6.2・§9・§10-6 に注記。Shelpha の例外範囲は変えない）
+- 更新：2026-12-07 JST（若松さん決定 14:14・14:30・14:33、汐見 遼 経由。§4.0-A「Neon まとめ役」を追加。§4.0 本文は変えない。Shelpha の例外範囲は変えない）
 - 状態：**承認済み。未配布。**（配布は 2026-11-27 15:19 JST のリセット後に榊 亮介、周知は藤村 秀明）
 
 ## 1. 文書の位置づけ
@@ -57,6 +58,54 @@
 - **§5.1 の扱い（確定）：** 同決定。§5.1 の以前の試験手順は記録として残し、本文の作業については §4.0 を優先する（この注記の書き方を承認済み）。
 - 回し先（どのLLMに頼むか）の選び方は `2026-11-15_grok-minimal-multillm.md` のまま。この節が決めるのは起動経路だけ。
 - この節より下で「効き始める条件を満たしたあと」「第一候補」と書いた箇所は、本文の作業についてはこの節を優先して読む。T3 が拒否するモデルが必要なとき（§4.2 (b)）に直接 `codex exec` を使うのは、「T3 がエラーで止まるとき」に当たる。
+
+### 4.0-A Neon まとめ役（2026-12-07 決定。若松さん 14:14・14:30・14:33、汐見 遼 経由）
+
+- **まとめ役は通常の Neon。** 公開情報・設計の取り次ぎで複数段あるもの（調べもの → 差分またはコード → レビュー など）は、通常の Neon（`gemini-4-neon-high`、`HOME=/home/box/.agy-personal` の `agy -p`）をまとめ役にしてよい。Neon は中で `codex exec` / `claude -p` を順に回す（入れ子）。Orchestrator（Neon）（`gemini-pro-orchestrator-neon`）はまとめ役に使わない。
+- **Grok の手数は依頼1回と受け取り1回。** 会話・コネクタ・最終判断は Grok に残す。セッション台帳・decisions.md への記録も Bot が持つ。
+- **対象外：**
+  - Shelpha およびその他の機密データ（Shelpha は須藤がまとめ役のまま）。人事・顧客データ。
+  - 承認・送信・投稿・購入・削除・本番反映。
+  - Grok のコネクタ操作と最終判断。
+  - 2026-11-23 の Shelpha 例外（`rules/2026-11-23_shelpha-asin-multillm-exception.md`）は残す。ただしこの節の対象にしない。
+- **box では §4.0 の例外（②、14:30）。** box（T3 が使えない端末）では、まとめ役の Neon が中から `codex exec` / `claude -p` を直接呼んでよい。T3 が使える端末では §4.0 に従い T3 を通す。T3 が使えないとき（§4.0 の4つの場合）は、これまでどおり CLI。CLI に落としたら progress.md に理由を1行書く（§6.2）。§3 の「新しい例外は作らない」は box → Rutzbo 経路が未確立の扱いについての文であり、この節は若松さんが別に決めた例外である。
+- **launch-guard は Bot が Neon を起動する前に通す。** agy の中へは持ち込まない（2026-12-07 11:19〜11:21 承認。設計書8章③）。フックと launch-guard の中身は変えない。起動場所は AGENTS.md のある場所（`rules/2026-11-17_launch-in-agents-md-dir.md`）。
+- **許可は狭い形だけ。** `agy -p` に `--settings` でその回だけ渡す（保存されない）。形は次のとおり（`hands/settings_b3.json` の原文。試験用パスを含む）：
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "command(regex:(HOME=[^ ]+ )?(/home/box/.local/bin/)?(agy|codex|claude) .*)",
+      "command(regex:(ls|cat|printf|echo|date|tee|mkdir|pwd) .*)",
+      "command(regex:TZ=[^ ]+ date .*)",
+      "unsandboxed(regex:(HOME=[^ ]+ )?(/home/box/.local/bin/)?(agy|codex|claude) .*)",
+      "unsandboxed(regex:(ls|cat|printf|echo|date|tee|mkdir|pwd) .*)",
+      "unsandboxed(regex:TZ=[^ ]+ date .*)",
+      "write_file(/workspace/mllm/ai-agent-architecture-comparison/handoff/2026-12-07_neon-orchestrator/hands/b3)",
+      "write_file(/workspace/mllm/ai-agent-architecture-comparison/handoff/2026-12-07_neon-orchestrator/progress.md)"
+    ],
+    "deny": [
+      "command(rm)",
+      "command(sudo)"
+    ]
+  }
+}
+```
+
+  `write_file` の2行は試験フォルダに固定されている。**件ごとに、その件の作業フォルダと、その件の progress.md へ差し替える。** command / unsandboxed の正規表現と deny は変えない。
+- **指示文の決まり：**
+  - 成果ファイルが揃うまで終わらない。
+  - 入れ子は完了まで待つ。
+  - 成果が無ければ、続き（`agy --continue -p`）を1回だけ頼む。
+  - 同じ段の失敗は1回だけやり直す。2回目も失敗したら止める。作り話をしない。
+- **戻す条件：** 次のどれか1件でも当たれば、その作業は現行（Bot が回す。T3、だめなら CLI）に戻し、`memory/decisions.md` に1行書く。
+  1. 同じ段の再実行が2回以上
+  2. progress.md の欠け
+  3. launch-guard 未通過
+  4. 順番の飛ばし
+  5. Grok の手数が減らない
+- 回し先（どのLLMに頼むか）の選び方は `2026-11-15_grok-minimal-multillm.md` に書く（スキル側の差分は同 PR の `2026-11-16_handoff-context-layers_SKILL.md` と回し先表。下書きは `https://github.com/5co-hub/ai-agent-architecture-comparison/blob/3381422/projects/ai-workforce/drafts/2026-12-07_skills_neon-relay.diff.md`）。
 
 ### 4.1 T3 を第一候補にする作業（本文の作業は §4.0 のとおり「効き始める条件」を待たない）
 
@@ -281,6 +330,13 @@
 | `agy` | box 上で Gemini 系モデルを呼ぶために使っているコマンド。法人アカウント用と個人アカウント用で HOME を分けている | `https://github.com/5co-hub/template/blob/main/docs/agents/rules/2026-11-15_grok-minimal-multillm.md` 回し先表 |
 | Shelpha | 社内のデータ元の呼び名。データそのもの（推計値・推計データ）の取り扱いに制限がある | `https://github.com/5co-hub/template/blob/main/docs/agents/AGENTS.md`（d）、`https://github.com/5co-hub/template/blob/main/docs/agents/rules/2026-11-23_shelpha-asin-multillm-exception.md` |
 | GMV | 全Botの仕事がつながる北極星の指標（目標 800億円） | `https://github.com/5co-hub/template/blob/main/docs/agents/AGENTS.md`（a） |
+| まとめ役 | 複数の段（LLM・CLI）を順番に起動し、結果をまとめる役 | 設計書9章（`https://github.com/5co-hub/ai-agent-architecture-comparison/blob/3381422/projects/ai-workforce/2026-12-07_neon-orchestrator-design.md`）、採用案10章（`https://github.com/5co-hub/ai-agent-architecture-comparison/blob/3381422/projects/ai-workforce/2026-12-07_neon-orchestrator-adoption-proposal.md`） |
+| Neon（Gemini 4 Neon） | Carbon と Hydrogen の中間のモデル。§4.0-A は `gemini-4-neon-high` | 設計書9章、https://antigravity.google/docs/models/ |
+| Orchestrator（Neon） | `gemini-pro-orchestrator-neon`。§4.0-A ではまとめ役に使わない | 設計書9章 |
+| 入れ子 | agy -p の中から、さらに agy・codex exec・claude -p を起動すること | 設計書9章 |
+| `--settings` | その回だけの設定（permissions.allow など）を渡すオプション。保存されない | 設計書9章、https://antigravity.google/docs/permissions.md |
+| launch-guard | 起動前に cwd の AGENTS.md と棚、指示文の読む層と合格条件を確かめるコマンド | 設計書9章 |
+| Grok の手数 | ①LLM起動回数 ②出力を読んだ回数 ③ツール呼び出し ④読んだ出力バイト で数えたもの | 設計書10.9「数え方」 |
 
 ## 人が確かめること
 

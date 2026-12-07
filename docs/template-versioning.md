@@ -111,10 +111,10 @@ bash scripts/apply-template.sh <対象ルート> --repair
 - **ROOT_FILES**（`docs/subagent-orchestration.md` 等、対象ルート直下に置く共通ドキュメント）:
   マーカーは CLAUDE.md ディレクトリ単位のため digest 対象外（配布はされる）
 
-## sync 配布との連動（2026-07-16・sol 提案採用）
+## sync 配布との連動
 
-- **配布トリガー = `template-manifest.json` の変更**（`sync-template.yml` の push paths）。
-  managed 変更は bump 必須＝manifest が配布イベントとして機能する。取りこぼしは週次 cron が回収
+- 全組織への配布は毎日 04:00 JST（UTC の cron は `0 19 * * *`）。同期は約16分を見込み、05:00 JST の daily-ai-research より先に終える。
+- 日次実行は、同じ workflow の main での直前の完了結果が成功で、コミットが同じなら同期を省略する。前回失敗時や初回は同期する。急ぎの手動実行は毎回同期する。
 - **一括マージ（`ci-merge-sync-prs.sh`）の安全条件**: branch 名だけを信頼せず、
   ①非 draft の open PR ②base=default branch ③CI 非失敗 ④変更パスが `--print-synced`
   （managed＋scaffold＋版マーカー）の範囲内 ⑤検査時点の head SHA 指定マージ、を全て要求。
@@ -145,6 +145,6 @@ bash scripts/apply-template.sh <対象ルート> --repair
 
 ## 見送り（将来の拡張候補・2026-07-15 裁定）
 
-- 配布を main push 単位 → release/tag 単位に変更（sol 提案。運用影響が大きく別 PR で判断）
+- 配布を release/tag 単位に変更（sol 提案。運用影響が大きく別 PR で判断）
 - 中央インベントリ（全派生リポの current/pending/latest 一覧レポート）
 - opt-out リポでの `latest` 表示（ネットワーク参照が必要なため、ローカル情報のみに留めた）

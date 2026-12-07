@@ -27,10 +27,13 @@ Grokのバックグラウンド作業者にも本文を書かせない。本文�
 | 公開Webの調べもの | Templateの使い分け（Brave / OpenRouter） | 詳細は `.claude/skills/llm-router.md` |
 | Google接地が要る調べもの、または人事・顧客データを含む調べもの | Gemini（法人 5inc.jp） | 人事・顧客データを含む調べものは法人アカウントだけ |
 | 公開情報の難しい調査、長文の照合、難しい設計の下書き | Gemini 4 Carbon（個人Ultra。box の HOME=/home/box/.agy-personal の agy） | 公開情報と設計の下書きだけ。顧客・人事データは渡さない |
+| 公開情報・設計の取り次ぎで複数段あるもの（調べもの → 差分またはコード → レビュー など）（2026-12-07 14:14・14:30 若松さん決定） | 通常の Neon をまとめ役にする（box の `HOME=/home/box/.agy-personal` の `agy -p --model gemini-4-neon-high`）。Neon が中で `codex exec` / `claude -p` を順に回す | Grok は依頼1回と受け取り1回。会話・コネクタ・最終判断は Grok。Shelpha・人事・顧客データは対象外（Shelpha は須藤がまとめ役のまま）。Orchestrator（Neon）は使わない。許可・指示文の決まり・戻す条件は T3 正本 §4.0-A |
 | コード、テスト、計測 | Codex | dotと同じChatGPT枠のため使いすぎに注意。枠が逼迫したら Claude Code / Muse に退避（若松さん確認待ちの暫定） |
 | 長文、設計、レビュー | Claude Code | — |
 | セカンドオピニオン、Codex枠が少ないときのコード | Muse | — |
 | 機密・大量の分類や整形 | ローカルQwen（rutzbo） | **現在は未有効。有効化までこの行は対象外**。有効化のあとは llm-router のエコ運用に戻す |
+
+- Neon まとめ役の入れ子：box（T3 が使えない端末）では、まとめ役の Neon が中から `codex exec` / `claude -p` を直接呼んでよい（§4.0 の例外。2026-12-07 14:30 若松さん決定）。T3 が使える端末では T3 を通し、T3 が使えないときはこれまでどおり CLI（正本 §4.0-A）。
 
 ### 照合・相談・点検には Gemini を必ず1系統入れる（2026-12-06 06:21 JST 若松さん決定）
 
