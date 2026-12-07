@@ -50,7 +50,7 @@ CTX='【CIスライド出力オプションの確認（自動・5co-CI-kit v3.11
 - 問い: 「HTML は必ず作ります（既定は HTML のみ）。動く資料と図のマルチエージェントは既定オンです。ほかに何を出しますか？（メール送付用 PDF は若松さん承認後のみ）」
 - 選択肢: ①動く資料をオフにする（既定オン・押すと根拠パネルが開く） ②PDF（メール送付用・**若松さん明示承認後のみ**・承認前は作らない＝PDF_OUTPUT_RULE.md） ③PPTX（1枚1画像・Googleスライド化向け） ④図マルチエージェントをオフにする（既定オン・作成→レビュー）
 - 何も選ばなければ HTML＋動く資料オン＋図マルチエージェントオン（PDF・PPTX なし）。
-回答を得たら `python3 5co-CI-kit/ci_options.py write <deck.html> --interactive|--no-interactive --pdf|--no-pdf --pptx|--no-pptx --figs-multi|--no-figs-multi` で記録し（ci-finalize.sh がこれを読む。記録が無いと HTML のみで、PDF・PPTX は出ない）。既定どおりなら --interactive --figs-multi --no-pdf。動く資料オンなら ci_head.py --interactive、部品は ci_interactive.py、規定は V3.2_FORMAT.md「動く資料」。
+回答を得たら `python3 5co-CI-kit/ci_options.py write <deck.html> --interactive|--no-interactive --pdf|--no-pdf --pptx|--no-pptx --figs-multi|--no-figs-multi` で記録し（ci-finalize.sh がこれを読む。記録が無いと HTML のみで、PDF・PPTX は出ない）。既定どおりなら --interactive --figs-multi --no-pdf。動く資料オンなら ci_head.py --interactive、部品は ci_interactive.py、規定は V3.2_FORMAT.md「動く資料」。PDF の依頼が無いときは make_handout_pdf.py を回さない（取扱注意だけなら --notice-only）。
 ただし、依頼文で出力形式がすでに指定されている／このセッションで同じデッキについて決定済み／既存の <デッキ名>.ci-options.json がある場合は質問せずそれに従う（質問を省いた場合も、ci-options.json が無ければ同じコマンドで必ず記録する）。CIスライドの作成でなければこの指示は無視する。
 図マルチエージェントがオンなら、デッキの本文ができた時点で Workflow（scriptPath: 5co-CI-kit/workflows/ci-deck-figures.js）を実行。オフなら Claude が描き、表・箇条書きは `python3 5co-CI-kit/ci_figs.py autofig <deck.html>`。
 【図・イラストの既定（v3.11）】指示が無くても本文ページにはフレームワーク図・グラフかイラストを置く。写真を多用。企業名・組織名・商品名→ロゴ必須／商品・ASIN→商品画像必須／カテゴリー→生成または取得（FIGURES_GUIDE.md 2-1）。仕上げ前に FIG? をゼロに。ダイジェスト要求時は DIGEST_GUIDE.md。'
