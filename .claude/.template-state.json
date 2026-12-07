@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "template_version": "2026.12.18",
+  "template_version": "2026.12.20",
   "released_at": "2026-12-07",
-  "source_revision": "cf05edb8d8a14bb7b6635fd2a90089f952cc497d",
+  "source_revision": "b9caf062aefa846d56e2b50f811f2fd1c431f314",
   "target": "github",
-  "managed_content_digest": "sha256:5e12b74bc249edc3edc405929473b60cda9fcc9bf86249c796ff608f614fc8b3",
+  "managed_content_digest": "sha256:6ef852da405e782703974865ddc251bdf413409407731c40c83abdd55240e39d",
   "files": {
     ".claude/commands/mm.md": "a07a3f25eaef9cd5e31d20731068e1110b040a74c6b756fce4c944a1bdb091b0",
     ".claude/hooks/block-personal-info.sh": "9d0b4742544a14da8e35451bb62fa59861dbd9def866795ce37f626863babf80",
@@ -511,19 +511,19 @@
     "docs/agents/AGENTS.md": "740a962bad96600fbb5bcbbee84748f27f3b5a3be3a438fa2399bf2eeee1e674",
     "docs/agents/README.md": "f75c7c01942347f073c6b1036dd663e043b42ef064bba210e8e3687df5197602",
     "docs/agents/rules/2026-11-14_handoff-by-file.md": "0dc6f5ecae1326d86f76c4f9ede17e1585ec4b74fd208322851d2b6491ffffbc",
-    "docs/agents/rules/2026-11-15_grok-minimal-multillm.md": "f7014e2a5519688d69f6d12c44c0188837512732f496e3d1824e360853069a23",
+    "docs/agents/rules/2026-11-15_grok-minimal-multillm.md": "2c0942a31501773df668f1617bf0717edc921b1e56389b99198e813b0c2ecc93",
     "docs/agents/rules/2026-11-15_llm-tag-suffix.md": "997fff0f9d1fc21411c7b57137ac8e2e868d8d5e9739f87aa88fd7bddfe5f21f",
     "docs/agents/rules/2026-11-16_builder-owns-secrets-and-delivery.md": "a5eeedd0d0d7ed3ee9c5dd78b1c691464b64d9592084090e9f7f4a86eeb61fbd",
     "docs/agents/rules/2026-11-16_codex-progress-file.md": "afdc76709757a1b0e69f74bd123d238b0dd7e2b74f66928df2571d5cc6ca19f2",
     "docs/agents/rules/2026-11-16_context-layer1-common.md": "07de6b21a44cc5580de7488c52f2845d30ab9adad7bfce25eabb389036fa7c6d",
-    "docs/agents/rules/2026-11-16_handoff-context-layers_SKILL.md": "a10c2e00136d9a7a5ef7a1cd15e1e45eb66d0eacaaceb5137e0b98a3089e2665",
+    "docs/agents/rules/2026-11-16_handoff-context-layers_SKILL.md": "251fd726e5f8d4fb03b620b2af573343781a4e60a979449c821b282d687e781e",
     "docs/agents/rules/2026-11-16_llm-context-layers.md": "ca3ebf688db7d461b36712b095da0f073d902ad4063c79946f84ca60c5231dbe",
     "docs/agents/rules/2026-11-16_no-silent-stall.md": "41ae72f4665c3542762db5f2a0af7dbea3545a9b6119e5858b37d5d818b502b7",
     "docs/agents/rules/2026-11-16_repo-AGENTS-snippet.md": "696dbeb45f674bea04edfff35a5e19d6da8bfd2eef5e96986140974b57600451",
     "docs/agents/rules/2026-11-17_bulk-bot-query.md": "68088a23b55bdb7e64099490beddf18ee2ae9dd5748075ae97033ece2eb85959",
     "docs/agents/rules/2026-11-22_no-invented-terms.md": "a926919d2e0ba783b50582151c5594b4618a7ef3090d576138d7534645b2d374",
     "docs/agents/rules/2026-11-23_shelpha-asin-multillm-exception.md": "890934f40af2905a94e84ddefff82e7068a3120bb45686caec8caebe94eccda2",
-    "docs/agents/rules/2026-11-24_t3-harness-relay.md": "647ac423973dd8a48ca3d32b874246fb7343da8a940fb53d6dbf135f28703d95",
+    "docs/agents/rules/2026-11-24_t3-harness-relay.md": "4cdd6a1f86fba7e459de69ffb8586a702cfe78ff873e94e8e09f6e7889145ad5",
     "docs/agents/rules/2026-11-26_workforce-pillars-guard.md": "3f5dde026fb75c85df8e31392e5807086b969bb4401ff7f9f50877b65d114687",
     "docs/agents/rules/2026-11-27_workforce-pillars-enforce.md": "ad33656af245f71137b82b0e9dd469b6851ac195b53b3a0d1ed893312b4f20d1",
     "docs/agents/rules/2026-12-02_regression-prevention.md": "0c76193f6c308af70039926cce431b3ca32e97e28a8f6e0c871a33715c2b7f58",
@@ -559,6 +559,6 @@
     "scripts/openrouter.py": "89732ec7f03cf787a0912eae5b917e8336a063b633d4bdab331217371805a7a2",
     "scripts/qwen-call.sh": "094edfb978ee4b459e1fccf4ee19e486def37c396494693605f7da574fe5d442",
     "scripts/x-search.sh": "f5115d600b6c545ceda79120b3123460de737812b6265e30d9c48d159ba71363",
-    "template-manifest.json": "b559b45b52f79a4bfb9fd7f101525e67e3e3996ce431c6920ed2134f5d5bf37a"
+    "template-manifest.json": "33bb9a8226e84ca02340ff733ff45bf1867b224336671cc0c9e11dedd3cebbd3"
   }
 }
