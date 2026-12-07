@@ -18,8 +18,9 @@
 1. **HTML生成**：`5co-CI-kit` の **VERSION 記載の現行フォーマット**に文言・数値のみ差し替え。
    数値は集計データ（{{この案件のデータソース：集計シート名/deck_data.json 等}}）由来のみ。
    CSS・色・フォント・ロゴ・レイアウトは変更しない。文言は `5co-CI-kit/COPY_GUIDE.md`（crystal text＝文言の正）に従う。
-2. **Mac で確認**：Chrome/Safari で開けば忠実表示。PDF は ⌘P で完成。
-3. **仕上げ**：正式な PPTX / Google スライドは HTML を『_仕上げ待ち』経由でファイナライザへ。
+2. **Mac で確認**：Chrome/Safari で開けば忠実表示。PDF が要る人は ⌘P で完成。
+   Claude 側では PDF・手元確認用 PDF ボタン（`make_handout_pdf.py`）を作らない＝個別に依頼があったときだけ（2026-12-07・`5co-CI-kit/PDF_OUTPUT_RULE.md`）。
+3. **仕上げ**：正式な PPTX / Google スライドは HTML を『_仕上げ待ち』経由でファイナライザへ（`ci-finalize.sh --pptx`。フラグなしは検査＋HTML のみ）。
 
 ## データ取り扱い（最重要・全社共通）
 

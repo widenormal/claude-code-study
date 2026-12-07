@@ -7,6 +7,8 @@ ci_options.py — CIスライドの「出力オプション」を記録・読み
   選び、その答えをデッキの隣のファイルに残す。ci-finalize.sh はこのファイルを読んで出し分ける。
   答えを会話の中だけに置くと、あとで finalize を回した人（別セッション・ファイナライザ）に届かず、
   要らない PDF が出たり、欲しい PPTX が出なかったりする。
+  PDF は個別に依頼があったときだけ --pdf にする（依頼文に PDF の指定が無ければ --no-pdf・2026-12-07 若松さん決定）。
+  ci-options.json が無いときの ci-finalize.sh の既定も HTML のみ（PDF・PPTX なし）。
 
 ファイル: <デッキ名>.ci-options.json（デッキ HTML と同じフォルダ）
   {"interactive": true, "pdf": false, "pptx": true, "figs_multiagent": false, "decided_at": "2026-09-27"}
