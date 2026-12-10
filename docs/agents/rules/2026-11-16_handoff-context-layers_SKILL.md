@@ -53,6 +53,7 @@ description: >-
 - **書く4つ**：決定日時（JST）・要約1〜2行（命令形。原文の全文は貼らない）・出典・適用範囲。
 - 配布・他リポ展開・Templateの正本変更・①への追加は、この手順の外（若松さんの承認が必要）。
 - 幹部だけに公開する決定は、①②③のどれにも書かない（置き場所の指定がないため、若松さんに毎回確認する）。
+- tw0・tw1・tw2 に同じBotがいるときは、決定を共有リポの `memory/decisions.md` にも書き、共有リポの `memory/active-context.md`・`memory/decisions.md` を書き換えたら行末に「（記録：姓 名@twN）」を付ける（正本：`/workspace/knowledge/agents/rules/2026-12-08_dual-account-handoff-rule.md`）。
 
 ## 5. 取り次ぎ前チェック（全部「はい」になるまで送らない）
 
