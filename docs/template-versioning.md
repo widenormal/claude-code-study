@@ -148,3 +148,20 @@ bash scripts/apply-template.sh <対象ルート> --repair
 - 配布を release/tag 単位に変更（sol 提案。運用影響が大きく別 PR で判断）
 - 中央インベントリ（全派生リポの current/pending/latest 一覧レポート）
 - opt-out リポでの `latest` 表示（ネットワーク参照が必要なため、ローカル情報のみに留めた）
+
+## 同期の遅れの見張り（`scripts/template-lag-check.sh`）
+
+`sync-template.yml` は派生リポへ**同期PR（head=`template-sync`）を作るだけ**で、自動ではマージしない。
+マージは `merge-template-sync-prs.yml` の手動実行（または各リポでの手作業）で、PR が開いたまま放置されると
+その間に版が上がっても派生リポの `template-manifest.json` は古いまま動かない。これを見つけるために:
+
+```bash
+bash scripts/template-lag-check.sh [--latest 2026.12.8] [--max-pr-days 3] [--tsv] owner/repo|ローカルのパス ...
+```
+
+- 見るのは manifest の版・最後に manifest を変えたコミットの日付・開いたままの同期PR の番号と経過日だけ（記憶の本文は読まない）。
+- 外れ: `版遅れ`（最新より古い）／`同期PR滞留`（`--max-pr-days` 日以上開いたまま）／`同期なし`（manifest が無い）。外れがあれば終了コード 1。
+
+- 週1回の GitHub Actions（`.github/workflows/template-lag-watch.yml`、月曜 08:00 JST）が同じスクリプトで全対象リポを読み、
+  版遅れまたは同期PR滞留があれば `5co-hub/template` に Issue を 1 件作る（既存の open があればコメントを足す。重複起票しない）。
+  止まりがなければ何もしない。Slack など外部には送らない（2026-12-02 12:30 JST 若松さん決定）。
