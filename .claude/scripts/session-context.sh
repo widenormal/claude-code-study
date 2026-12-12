@@ -26,6 +26,46 @@ set -u
 PROJ="${CLAUDE_PROJECT_DIR:-.}"
 JST_NOW=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M (%a) JST')
 
+# 圧縮後だけ記憶点検を裏で起動する（2026-12-02 11:13 JST 若松さん承認）。
+# stdin の SessionStart JSON から source を読む（startup|resume|clear|compact|fork）。
+# 点検本体は待たない。stdout は hook の JSON 専用。失敗しても hook は止めない（exit 0）。
+HOOK_SOURCE=""
+if [ ! -t 0 ]; then
+  HOOK_INPUT=$(cat || true)
+  HOOK_SOURCE=$(printf '%s' "$HOOK_INPUT" | python3 -c '
+import json, sys
+try:
+    data = json.load(sys.stdin)
+except Exception:
+    data = {}
+if not isinstance(data, dict):
+    data = {}
+print(data.get("source") or "")
+' 2>/dev/null || true)
+fi
+if [ "${HOOK_SOURCE:-}" = compact ]; then
+  _audit_launch=""
+  for _audit_cand in \
+      ${MEMORY_AUDIT_REPO:+"$MEMORY_AUDIT_REPO/scripts/memory-audit-on-compact.sh"} \
+      /workspace/bot-orchestration/scripts/memory-audit-on-compact.sh \
+      "$HOME/work/bot-orchestration/scripts/memory-audit-on-compact.sh"
+  do
+    if [ -n "${_audit_cand:-}" ] && [ -x "$_audit_cand" ]; then
+      _audit_launch=$_audit_cand
+      break
+    fi
+  done
+  if [ -n "$_audit_launch" ]; then
+    if command -v setsid >/dev/null 2>&1; then
+      setsid "$_audit_launch" >/dev/null 2>&1 &
+    else
+      nohup "$_audit_launch" >/dev/null 2>&1 &
+    fi
+  fi
+  unset _audit_launch _audit_cand
+fi
+
+
 # 記憶ファイル肥大化検知（⑧ブロック）の閾値。決定論のみ・LLM 呼び出しなし。
 BLOAT_LINES=300
 BLOAT_BYTES=24576
@@ -90,6 +130,22 @@ if [ -z "$STATE" ] && [ -f "$PROJ/memory/active-context.md" ]; then
 fi
 
 [ -z "$STATE" ] && STATE="(no active-context found)"
+
+# 人ごとファイルの文字数注意（1,800 文字・警告だけ。読み込みも HOOK_CAP の判定も変えない）。
+#   per-user 形式は ⑧肥大化検知の対象外のため、ここで見る（旧形式の単一ファイルは⑧が見る）。
+#   決まりの出典 = .claude/skills/memory-dream.md「人ごとファイルの上限」。
+#   警告はモデルに届く先頭 2,000 文字に入る位置（時刻の直後）へ出す。
+STATE_CAP=1800
+STATE_WARN=""
+case "$LOAD_MODE" in
+  per-user*|fallback-all*)
+    STATE_CHARS=$(printf '%s' "$STATE" | python3 -c 'import sys; print(len(sys.stdin.read()))' 2>/dev/null || printf '%s' "$STATE" | wc -m | tr -d ' ')
+    if [ "${STATE_CHARS:-0}" -gt "$STATE_CAP" ] 2>/dev/null; then
+      STATE_WARN="⚠ 自分の active-context（${LOAD_MODE}）が ${STATE_CHARS} 文字で、上限の ${STATE_CAP} 文字を超えています。作業の区切りで、古い行は memory/sessions/ へ、決めたことは memory/decisions.md へ移し、書き足さず書き換えて縮めてください（待ち・期限・未解決は残す。手順 = .claude/skills/memory-dream.md「人ごとファイルの上限」）。大きく超えているときは、ユーザーに一度だけ知らせてください"
+    fi
+    ;;
+esac
+
 [ -n "$LOAD_MODE" ] && STATE=$(printf '[loaded: %s]\n\n%s' "$LOAD_MODE" "$STATE")
 
 # ──────────────────────────────────────────────
@@ -312,6 +368,7 @@ fi
 build_context() {
   printf '=== Current JST Time ===\n%s\n\n' "$JST_NOW"
   [ -n "${SIZE_WARN:-}" ] && printf '%s\n\n' "$SIZE_WARN"
+  [ -n "${STATE_WARN:-}" ] && printf '%s\n\n' "$STATE_WARN"
   printf '=== Active Context (state) ===\n%s\n\n' "$STATE"
   printf '=== Profile Preferences (must-haves) ===\n%s\n\n' "$PREFS"
   printf '=== Resources Inventory ===\n%s\n\n' "$RESOURCES"
@@ -358,12 +415,15 @@ if [ "${CTX_LEN:-0}" -gt "$HOOK_CAP" ] 2>/dev/null; then
 fi
 
 if command -v jq >/dev/null 2>&1; then
-  jq -n \
-    --arg ctx "$CTX" \
+  # CTX は stdin（-Rs＝入力全体を1つの文字列として読む）で渡す。--arg だと引数1個の上限
+  # （Linux は 128KB＝131072 バイト。日本語は1文字3バイトなので約4万文字相当）を超えたとき
+  # jq が「Argument list too long」で起動できず、フックの出力が空になる。printf は組み込みなので上限なし。
+  # 出力 JSON は --arg 版と同じ（末尾の改行は $(...) で既に除かれている）。
+  printf '%s' "$CTX" | jq -Rs \
     '{
       hookSpecificOutput: {
         hookEventName: "SessionStart",
-        additionalContext: $ctx
+        additionalContext: .
       }
     }'
 else
