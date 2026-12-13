@@ -2,6 +2,8 @@
 
 状態：2026-11-16 06:26 JST 若松さん承認（原文「承認します。全Botに配ってください」、汐見さんのチャット）。Templateが共有スキル grok-minimal-multillm に2行と参照を足して配布済み。正本はこのファイル（一覧を二か所に持たない）。
 
+> 2026-12-13：2026-11-25 14:58〜15:00 JST 若松さん承認の `2026-11-25_reply-llm-tag.md` により、若松さんへの返事（Grok Bot のチャット）では `[GRK]`／`[GRK+T3:Claude]`／`[GRK+CLI:Codex]` 形式（Step 3 形式）が優先する。Bot同士のやり取り・handoff・社内のPRやコミット本文では、旧3文字の印（`2026-11-15_llm-tag-suffix.md`）をこれまでどおり使う（出典は `5co-hub/ai-agent-architecture-comparison` 枝 `docs/ai-workforce-consolidation` の未マージ PR #264 および `/workspace/knowledge/agents/rules/2026-11-25_reply-llm-tag.md`、template 側 `#1418` も未マージ）。 本ファイルの本文は変えない。Hermes の印（`[HMS:<model>]`）と Duet・Muse の印は別途：[2026-12-13_one-identity-step3-sync-and-ledger.md](2026-12-13_one-identity-step3-sync-and-ledger.md)
+
 ## ルール
 - 各Botは、実際に本文を作ったLLMを角括弧の識別子で末尾に書く。
 - 付けるのは若松さんとBotだけが読むもの：Bot同士のやり取り、handoff、若松さんへの報告、社内のPRやコミット本文。

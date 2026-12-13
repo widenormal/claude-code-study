@@ -111,6 +111,12 @@ cd /workspace/<作業名> && mkdir -p out
 - 記録者の印：共有リポの `memory/active-context.md`・`memory/decisions.md` はアカウントごとに分けず1つを共有し、書き換え・書き足しのたびに行末へ「（記録：姓 名@twN）」を付ける。書く前に pull --rebase、書いたらすぐ push、force push は禁止。
 - 正本：[rules/2026-12-08_dual-account-handoff-rule.md](rules/2026-12-08_dual-account-handoff-rule.md)
 
+### One Identity, Multi Bots（Step 3）全環境統一（承認済み。2026-12-13 10:58 JST 若松さん）
+
+- 3層（AGENTS.md／active-context／decisions）の正本と書き手、更新方法。セッション台帳に実行環境の `env` 列（tw0〜tw4。旧行は「未記録」）。返信の末尾印を経路別に（`[GRK]`・`[GRK+T3:Claude]`・`[HMS:<model>]` など）。
+- 12/8 の引き継ぎルールを置き換えず補完。末尾印は、若松さんへの返事では 2026-11-25 承認の形式（`[GRK]`／`[GRK+T3:Claude]`／`[GRK+CLI:Codex]`）が優先し、Bot同士のやり取り・handoff・社内のPRやコミット本文では旧3文字の印（llm-tag-suffix）をこれまでどおり使う。台帳 README（bot-orchestration）への `env` 追記は別PR。
+- 正本：[rules/2026-12-13_one-identity-step3-sync-and-ledger.md](2026-12-13_one-identity-step3-sync-and-ledger.md)
+
 ### 時間と出力
 - 必ず `timeout` を付ける。目安：短い問い 120秒、レビュー 600秒、コード修正 900秒。
 - 出力は `out/` のファイルに保存する。チャットには要約を5行以内で返す。
@@ -183,3 +189,4 @@ agmsg-box history "" 20                       # 履歴
 - 外部との連携はイベント駆動（できごとが起きたら動く方式）を第一選択にする。定期チェック（ポーリング）は使えないときだけ、理由を書いて使う（反映案。2026-12-06 13:40 JST 若松さん指示。マージと配布は確認後）：`/workspace/knowledge/agents/rules/2026-12-06_event-driven-first.md`
 - 複数アカウントの書き込み。tw2 は main に直接書かず `tw2/<名前>/` ブランチの下書き PR を使う。memory の正本を inbox に追記する方式は**廃止（2026-12-08）**（2026-12-08 15:34 若松さん決定。共有ファイルは第5節「記録者の印」に従う）：`/workspace/knowledge/agents/rules/2026-12-06_multi-account-writes.md`
 - tw0・tw1・tw2 に同じBotがいるときの引き継ぎ漏れ防止と第5節「記録者の印」（承認：4点 2026-11-27・正本化 2026-11-30、第5節 2026-12-08 15:18 JST 若松さん）：`/workspace/knowledge/agents/rules/2026-12-08_dual-account-handoff-rule.md`
+- One Identity, Multi Bots（Step 3）全環境統一（3層の書き手・台帳 env 列・返信の末尾印。2026-12-13 10:58 JST 若松さん承認、PR #329）：`/workspace/knowledge/agents/rules/2026-12-13_one-identity-step3-sync-and-ledger.md`
