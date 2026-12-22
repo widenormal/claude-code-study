@@ -3,6 +3,17 @@
 > **これは「スライド媒体」の版ログ**です。スライドの正本は本キット（template `5co-CI-kit`）。
 > 全媒体共通の**ブランド版**は Drive `5co-CI/CHANGELOG.md` ＋ `BRAND_GUIDELINE.md` が正。
 
+## v3.21.7（2026-12-12）— 表示速度（Core Web Vitals）
+出典：若松さん指示（2026-12-12 チャット t794u「はい、完遂して下さい」、槙野経由）。真鍋さん（WEBディレクター）がコーポレートサイトで効かせた Google の CWV の4手法（12/7）を CI スライドに適用。
+- **重い背景を後ろへ・使わない背景は削る**：表紙の数字背景（.numfield-full 2種）とライト背景（.slide.cover-full.light／.slide.light）の data URL（計約3.4MB）は <head> の style にあり、スマホ回線では全部届くまで1文字も出なかった。`cwv_speed.py` がこの4つだけを `</body>` 直前の `<style id="ci-cwv-deferred">` へ移し、そのデッキで使われないもの（表紙が全部 cm-field＝depth で隠れる数字背景、light の無いデッキのライト背景）は削る。残すものは base64→UTF-8 percent-encoding（同じ SVG・約25%小さい）。クラスを JS で付け替えるデッキは削らない。
+- **Oracle モーションは最初の描画の後**：`depth_mount.js`・`header_mount.js` の起動を rAF→setTimeout（1秒の保険・beforeprint で即時）に。`#static`・`html.ci-static` は従来どおり即時＝検査・PDF の状態は不変。ロゴクリック／Enter での一括停止・再生（v3.21.5）、reduced-motion、印刷時の静止は回帰確認済み。
+- **1枚目を隠さない**：`ci-interactive-v3.9.css` の組み上がり（opacity:0）を2枚目以降だけに。既存デッキは cwv_speed が上書き CSS を足す。
+- **画像**：1枚目の `<img>` に `fetchpriority="high"`、2枚目以降に `decoding="async"`（無いときだけ）。画像はすべて data URL のため `loading="lazy"` は効果が無く、印刷の白抜けの危険だけあるので付けない。
+- **組み込み**：`ci_head.apply_cover_motion(html)` の最後で既定で通る（`cwv=False` で外す）。単独は `ci_head.py --apply-cwv deck.html`／`cwv_speed.py --apply deck.html`（冪等）。`ci-gates.sh` に「表示速度」（CWV?・警告のみ）。
+- **不採用**：`content-visibility:auto`（2枚目以降）は実測の差が誤差（TBT ±50ms）で、検査・mobile-fit・印刷への影響の確認コストに見合わないため入れない。Google Fonts の preconnect／display=swap／非同期読込は、kit が Web フォントを使っていない（システム書体のみ）ため対象なし（足すときの書き方だけ V3.2_FORMAT.md に記載）。
+- **実測**（ローカル HTTP・Chrome 158・各3回の中央値。スマホ＝412px・Slow 4G 相当 1.6Mbps/150ms・CPU 4倍）：kit で組んだ見本デッキ 3.85MB→0.34MB、スマホ FCP 18.3秒→0.67秒・LCP 19.4秒→1.8秒、PC FCP 180→80ms。実デッキ（社内10枚）3.69MB→0.17MB、スマホ FCP 18.5秒→0.93秒。CLS は前後とも 0。印刷・PDF・#static の画素は前後一致。
+- `5co_biz_briefing_template.html`（雛形）は書き換えない（雛形から作ったデッキに後から light を足すことがあるため・組み上げ時に apply_cover_motion で仕上がる）。
+
 ## v3.21.6（2026-12-07）— PDF は頼まれたときだけ
 出典：若松さん決定（2026-12-07 15:58 JST、チャット t790u「頼まれたときだけ」・12/4 の指示の再確認）。
 - すべての CI スライド作成依頼で、PDF は個別に依頼があったときだけ作る。共有ドライブで社員が Claude Code から作るときも同じ。社員が自分で ⌘P →「PDFに保存」する案内は残す。

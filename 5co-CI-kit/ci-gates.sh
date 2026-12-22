@@ -76,6 +76,7 @@
 #                                  HTML 全文＝<style>・<script>・HTML/CSS/JS のコメント・属性まで見て落とす
 #                                  （v3.14.1・若松さん決定 2026-11-02。社内資料だけ --allow-vendor で外せる）。
 #                                  「Shelpha」は書いてよい（2026-11-03・v3.14.2）＝伏せる案件だけ --ban-shelpha
+#  19. cwv_speed.py --check     … 表示速度（CWV?＝<head> の重い背景 SVG・描画前に起動するモーション・警告のみ・v3.21.7）
 #  18. framework_picker/fp_external_check.py
 #                                … 社外版の痕跡（FP_TRACE・--external のときだけ落とす／ピッカー入りの社内版は FP_INTERNAL? 警告・v3.19.0。
 #                                  vendor＝Ignite・DMT（Shelpha は対象外・v3.19.2））
@@ -166,6 +167,8 @@ for f in "${FILES[@]}"; do
   # フッター版スタック（ci_head 経由デッキは必須・旧デッキは警告のみ）
   # 空の版（「Template —」など・STACK_EMPTY）は --warn-only でも rc=1 で返る＝落とす（v3.18.1）
   gate "版スタック"     "$SELF_DIR/footer_stack_check.py" "$f" 1 --warn-only
+  # 表示速度（CWV?・v3.21.7・警告のみ）：<head> の重い背景 SVG／描画前に起動するモーション → cwv_speed.py --apply
+  gate "表示速度"       "$SELF_DIR/cwv_speed.py" "$f" 0 --check
   # 本文ヘッダーの数字の帯の付け忘れ（HB_MISSING は落とす・v3.18.1）
   gate "ヘッダーの帯"   "$SELF_DIR/header_band_check.py" "$f" 1
   # 商品名・ASIN の商品画像（FIGURES_GUIDE 2-1・警告のみ）

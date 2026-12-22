@@ -79,7 +79,8 @@
 .ci-formula{background:var(--crystal-25); border-radius:6px; padding:8px 14px; font-size:13px; line-height:1.7;}
 
 /* ---- 組み上がり（見出し→主役の図→数字→根拠。live のときだけ） ---- */
-html:not(.ci-static) .slide:not(.ci-built) [data-ci-step]{opacity:0; transform:translateY(6px);}
+/* v3.21.7: 1枚目（表紙）は組み上がり演出で隠さない＝最初の描画に出す（LCP・cwv_speed.py） */
+html:not(.ci-static) .slide:not(.ci-built):not(:first-of-type) [data-ci-step]{opacity:0; transform:translateY(6px);}
 html:not(.ci-static) .slide:not(.ci-built) [data-ci-step].ci-grow{opacity:1; transform:scaleY(0); transform-origin:bottom;}
 html:not(.ci-static) .slide:not(.ci-built) [data-ci-step].ci-grow-x{opacity:1; transform:scaleX(0); transform-origin:left;}
 html:not(.ci-static) [data-ci-step]{transition:opacity .45s ease, transform .6s cubic-bezier(.2,.7,.2,1);
