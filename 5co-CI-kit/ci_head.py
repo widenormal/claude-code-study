@@ -30,6 +30,8 @@ ci_head.py — 正典CSS連結の唯一の標準方式（共通HEAD）
   python3 5co-CI-kit/ci_head.py --files    # 連結対象ファイル一覧
   python3 5co-CI-kit/ci_head.py --version  # 現行版タグ（例: v3.3）
   python3 5co-CI-kit/ci_head.py --footer-stack  # フッター版スタック1行（CI / Shelpha / Template）
+  python3 5co-CI-kit/ci_head.py --created "2026-12-22 15:40"
+  python3 5co-CI-kit/ci_head.py --apply-created deck.html [-o out.html] [--created "YYYY-MM-DD HH:MM"]
   python3 5co-CI-kit/ci_head.py --no-shelpha    # 版スタックから Shelpha 版を外す（伏せると決めた案件だけ）
                                                 #   --internal は v3.14.1 の名残の別名＝既定と同じ（何も変えない）
   python3 5co-CI-kit/ci_head.py --cover-ci # 表紙CIコンセプトブロック（.cover-ci・全表紙必須）
@@ -39,6 +41,8 @@ ci_head.py — 正典CSS連結の唯一の標準方式（共通HEAD）
   python3 5co-CI-kit/ci_head.py --no-mobile-fit    # スマホ幅の縮小（既定 ON・v3.12.6）を付けない
   python3 5co-CI-kit/ci_head.py --no-cover-motion  # 表紙モーションの CSS（既定 ON・v3.12.6）を付けない
   python3 5co-CI-kit/ci_head.py --apply-cover-motion deck.html [-o out.html]
+  python3 5co-CI-kit/ci_head.py --apply-cwv deck.html [-o out.html]
+      # 表示速度の仕上げだけ（cwv_speed.py・v3.21.7。--apply-cover-motion は最後に自動で通す）
   python3 5co-CI-kit/ci_head.py --fill-whitespace-photo deck.html -o out.html [--ws-category nail] [--ws-audience "female 20-59"] [--ws-pages p02,p06] [--ws-assets ledger.json] [--external]
       # 余白に人物写真（オプトイン・ws_photo/WS_PHOTO_RULE.md）。社外版は台帳で external_ok の素材だけ
                                                # 組み上がったデッキの表紙・中扉に cm-field＋数字断片を足す（v3.12.6）
@@ -77,9 +81,12 @@ ci_head.py — 正典CSS連結の唯一の標準方式（共通HEAD）
 終了コード: 0=成功 / 1=VERSION不在・宣言CSS欠落（fail-closed: 欠けたまま黙って
 組ませない）
 """
+import os
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 KIT = Path(__file__).resolve().parent
 
@@ -283,18 +290,107 @@ def footer_stack_label(shelpha: bool = True, internal: bool = None) -> str:
     return f"CI {version_tag()}{mid} · Template {template_version()}"
 
 
-def footer_stack_css(shelpha: bool = True, internal: bool = None) -> str:
+_CREATED = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?: [0-9]{2}:[0-9]{2}(?: JST)?)?")
+
+
+def created_datetime(created=None) -> tuple[str, str]:
+    """引数、CI_CREATED、ビルド時点の順で作成日と時刻（JST）を決める。"""
+    value = os.getenv("CI_CREATED") if created is None else created
+    now = datetime.now(ZoneInfo("Asia/Tokyo"))
+    if value is None:
+        return now.date().isoformat(), now.strftime("%H:%M")
+    if not isinstance(value, str) or not _CREATED.fullmatch(value):
+        raise ValueError("作成日は YYYY-MM-DD または YYYY-MM-DD HH:MM（末尾の JST は任意）")
+    stamp = datetime.fromisoformat(value.removesuffix(" JST"))
+    return stamp.date().isoformat(), (now if len(value) == 10 else stamp).strftime("%H:%M")
+
+
+CM_FOOTER_Z = ".slide.cm-field::before{z-index:2;}"
+_STYLE = re.compile(r"<style\b[^>]*>(.*?)</style\s*>", re.I | re.S)
+_FOOTER = re.compile(
+    r"""(?<![\w.-])\.slide::before\s*\{[^{}]*?\bcontent\s*:\s*(["'])(?P<label>[^{}]*?)\1[^{}]*\}""",
+    re.S)
+
+
+def _styles(text):
+    # HTML 内のスクリプトや本文は対象外。生 CSS も受け付ける。
+    styles = list(_STYLE.finditer(text))
+    return [m.span(1) for m in styles] or ([(0, len(text))] if "<" not in text else [])
+
+
+def _footer_rules(text):
+    # 注入済みなら先頭の静的 CSS のコピーライトはそのまま残す。
+    rules = [m for start, end in _styles(text) for m in _FOOTER.finditer(text, start, end)]
+    stack = [m for m in rules if "CI " in m["label"] and "Template " in m["label"]]
+    return stack or [m for m in rules if "©" in m["label"]]
+
+
+def footer_contents(text):
+    return [m["label"] for m in _footer_rules(text)]
+
+
+def footer_created(label: str):
+    """作成日の値だけを取り出し、後続の区切り・コピーライトは残す。"""
+    if "作成日" not in label:
+        return None
+    match = re.search(rf"作成日 (?P<value>{_CREATED.pattern})(?=\s*(?:·\s*©|$))", label)
+    if label.count("作成日") != 1 or not match:
+        raise ValueError("フッターの作成日を確認してください")
+    created_datetime(match["value"])
+    return match
+
+
+def has_cm_footer_z(text):
+    rule = r"\.cm-field::before\s*\{[^{}]*\bz-index\s*:\s*[1-9]\d*\s*(?:!important\s*)?[;}]"
+    return any(re.search(rule, text[start:end]) for start, end in _styles(text))
+
+
+def apply_created(html: str, created=None) -> str:
+    """既存の日付は時刻だけ補い、日時が揃っていれば明示指定時だけ更新する。"""
+    rules = _footer_rules(html)
+    if not rules:
+        raise ValueError("フッターの .slide::before が見つかりません")
+    if not has_cm_footer_z(html):
+        pos = rules[-1].end()
+        html = html[:pos] + "\n" + CM_FOOTER_Z + html[pos:]
+    stamp = None
+    for rule in reversed(rules):
+        match = footer_created(rule["label"])
+        if match and created is None and match["value"].endswith(" JST"):
+            continue
+        if stamp is None:
+            stamp = created_datetime(created)
+        day, clock = stamp
+        start = end = rule.end("label")
+        prefix = "  ·  作成日 "
+        if match:
+            old = match["value"]
+            start = rule.start("label") + match.start("value")
+            end = start + len(old)
+            prefix = ""
+            if len(old) == 10:
+                day = old
+            elif created is None:
+                day, clock = created_datetime(old)
+        html = html[:start] + f"{prefix}{day} {clock} JST" + html[end:]
+    return html
+
+
+def footer_stack_css(shelpha: bool = True, internal: bool = None, created=None) -> str:
     """版スタック＋copyright を .slide::before に焼き込む上書きCSS。"""
     label = footer_stack_label(shelpha, internal)
     if '"' in label or "\\" in label or "\n" in label:
         raise ValueError(f"footer stack label に CSS content で使えない文字: {label!r}")
     copy = "© 2026 5co. All rights reserved."
+    day, clock = created_datetime(created)
+    copy += f"  ·  作成日 {day} {clock} JST"
     return "\n".join([
         "/* ==== footer stack（ci_head 注入・§5.5） ==== */",
         f'.slide::before{{content:"{label}  ·  {copy}"; position:absolute; left:36px; bottom:15px;'
         f' font-family:var(--serif-en); font-size:10px; letter-spacing:.04em; color:var(--ink-60);}}',
         ".slide:has(.period)::before,.slide:has(.ci-stack)::before{left:auto; right:230px;}",
         ".slide.dark::before{color:rgba(195,215,238,.65);}",
+        CM_FOOTER_Z,
     ])
 
 
@@ -536,13 +632,14 @@ def _canvas_blocks(engine: str):
 
 
 def apply_cover_motion(html: str, dividers: bool = True, check: bool = True,
-                       engine: str = COVER_MOTION_ENGINE):
+                       engine: str = COVER_MOTION_ENGINE, cwv: bool = True):
     """組み上がったデッキの表紙（.cover-full）と中扉（.cover-full.pd-divider）に cm-field＋数字断片を足す。
 
     返り値 (html, {"cover": n, "divider": n})。既に cm-field のある節は触らない（冪等）。
     engine="depth"（既定・2026-11-05）は奥行きの層、"boid"（v3.15.0）は Boid の canvas＋インライン JS、
     "euclid" は従来の SVG 620桁。CSS（と canvas 版の JS）が無ければ </head> の直前に1回だけ足す（style_block 既定で入っていれば足さない）。
     check=True なら各エンジンの --check 相当を先に通す。
+    cwv=True（既定・v3.21.7）なら最後に apply_cwv（cwv_speed.py＝表示速度の仕上げ）を通す。
     """
     engine = _check_engine(engine)
     mod = _canvas_module(engine) if engine in CANVAS_ENGINES else _cover_motion_module()
@@ -585,7 +682,16 @@ def apply_cover_motion(html: str, dividers: bool = True, check: bool = True,
         if head:
             block = "\n".join(head)
             out = out.replace("</head>", block + "\n</head>", 1) if "</head>" in out else block + "\n" + out
+    if cwv:
+        out = apply_cwv(out)
     return out, n
+
+
+# ---------------------------------------------------------------- 表示速度の仕上げ（v3.21.7・2026-12-12）
+# Google の Core Web Vitals の手（重い背景を本文の後へ・未使用の背景を削る・モーションは最初の描画の後）。
+# 実体は cwv_speed.py（冪等・印刷/#static の最終状態は不変）。apply_cover_motion の最後で既定で通る。
+def apply_cwv(html: str) -> str:
+    return _load_module("cwv_speed", KIT / "cwv_speed.py").apply(html)
 
 
 # ---------------------------------------------------------------- 本文ヘッダーの数字の帯（v3.17.0 試作・2026-11-05）
@@ -735,7 +841,7 @@ def apply_header_pagename(html: str):
 def style_block(lang: str = "ja", scale: float = None, interactive: bool = False,
                 mobile_fit: bool = True, cover_motion: bool = True,
                 shelpha: bool = True, internal: bool = None,
-                cover_motion_engine: str = COVER_MOTION_ENGINE) -> str:
+                cover_motion_engine: str = COVER_MOTION_ENGINE, created=None) -> str:
     """HEADに挿入する <style> ブロック。先頭の版スタンプが ci_head 経由の証跡になる。
 
     lang を指定すると多言語CSS（VERSION の lang: 行）を末尾に連結する。
@@ -756,7 +862,7 @@ def style_block(lang: str = "ja", scale: float = None, interactive: bool = False
         f"/* 5co-CI ci_head {tag} — {files}\n"
         f"   正典連結（5co-CI-kit/ci_head.py 生成・手編集禁止・CSSコピー/inline再実装禁止） */"
     )
-    body = head_css() + (f"\n\n{extra}" if extra else "") + "\n\n" + footer_stack_css(shelpha, internal)
+    body = head_css() + (f"\n\n{extra}" if extra else "") + "\n\n" + footer_stack_css(shelpha, internal, created)
     out = f"<style>\n{stamp}\n{body}\n</style>"
     if cover_motion:
         out += "\n" + cover_motion_block()
@@ -802,6 +908,21 @@ def _opt(argv, name, cast=str, default=None):
 
 def main(argv):
     try:
+        created = _opt(argv, "--created")
+        if "--created" in argv and created is None:
+            raise ValueError("--created に作成日を指定してください")
+        if "--apply-created" in argv:
+            src = _opt(argv, "--apply-created")
+            if not src or not Path(src).is_file():
+                raise FileNotFoundError(f"--apply-created のデッキが見つかりません: {src}")
+            dst = _opt(argv, "-o") if "-o" in argv else src
+            if not dst or dst.startswith("--"):
+                raise ValueError("-o に出力ファイルを指定してください")
+            html = Path(src).read_bytes().decode("utf-8")
+            result = apply_created(html, created)
+            if result != html or dst != src:
+                Path(dst).write_bytes(result.encode("utf-8"))
+            return 0
         lang = _opt(argv, "--lang", str, "ja")
         scale = _opt(argv, "--lang-scale", float, None)
         inter = "--interactive" in argv
@@ -829,6 +950,13 @@ def main(argv):
                 raise ValueError("表紙（section.cover-full）が見つかりません")
             Path(dst).write_text(html, encoding="utf-8")
             print(f"cover_motion[{engine}]: cover={n['cover']} divider={n['divider']} -> {dst}", file=sys.stderr)
+        elif "--apply-cwv" in argv:
+            src = _opt(argv, "--apply-cwv")
+            if not src or not Path(src).is_file():
+                raise FileNotFoundError(f"--apply-cwv のデッキが見つかりません: {src}")
+            dst = _opt(argv, "-o", str, src)
+            Path(dst).write_text(apply_cwv(Path(src).read_text(encoding="utf-8")), encoding="utf-8")
+            print(f"cwv_speed: -> {dst}", file=sys.stderr)
         elif "--apply-header-motion" in argv:
             src = _opt(argv, "--apply-header-motion")
             if not src or not Path(src).is_file():
@@ -874,10 +1002,10 @@ def main(argv):
             print(footer_stack_label(shelpha))
         elif "--css" in argv:
             extra = lang_css(lang, scale)
-            print(head_css() + (f"\n\n{extra}" if extra else "") + "\n\n" + footer_stack_css(shelpha))
+            print(head_css() + (f"\n\n{extra}" if extra else "") + "\n\n" + footer_stack_css(shelpha, created=created))
         else:
             print(style_block(lang, scale, inter, mobile_fit=mfit, cover_motion=cmot, shelpha=shelpha,
-                              cover_motion_engine=engine))
+                              cover_motion_engine=engine, created=created))
         return 0
     except (FileNotFoundError, ValueError) as e:
         print(f"NG: {e}", file=sys.stderr)

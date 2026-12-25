@@ -67,5 +67,5 @@ w.addEventListener('beforeprint',function(){printing=true;syncAll();});
 w.addEventListener('afterprint',function(){printing=false;syncAll();});
 new MutationObserver(syncAll).observe(d.documentElement,{attributes:true,attributeFilter:['class']});
 w.CI_HB.mountAll=mountAll;
-if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',mountAll,{once:true});else mountAll();
+(function(f){var st=/(^|[#&])static\b/.test(location.hash)||d.documentElement.classList.contains('ci-static');var done=0;function go(){if(done)return;done=1;f()}function later(){if(st)return go();w.addEventListener('beforeprint',go);(w.requestAnimationFrame||setTimeout)(function(){setTimeout(go,0)});setTimeout(go,1000)}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',later,{once:true});else later()})(mountAll);/* cwv_speed: 最初の描画の後に起動（#static・印刷は即時） */
 })(window,document);
