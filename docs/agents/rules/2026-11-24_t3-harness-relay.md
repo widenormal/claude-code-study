@@ -397,3 +397,35 @@ T3を第一候補にできるのは、下の3つがすべて揃った端末に�
 
 - T3は第一候補にしない。boxのCLIを使う。
 - hosted web は使わない。server側の環境変数では止まらない。
+
+## 個人 Colab で実行する段（Shelpha 検証期間中だけ）
+
+**対象：Shelpha 検証期間中（若松さんの終了宣言まで）。** 使うのは個人 Google AI Ultra（widenormal@gmail.com）の個人版 Colab、契約 CU の範囲内（2026-12-28 18:16 JST 若松さん決定）。Colab Enterprise への切り替え（案C）は未承認であり、若松さんの承認なしに切り替えない。
+
+### いつ Colab に回すか
+
+- 機械学習（学習・交差検証・重要度）や、Rutzbo のメモリ・環境で重い集計。
+- 依頼者が Colab を指定したとき。
+
+### 流れ（人間→Bot→T3/CLI→LLM→Colab）
+
+1. Bot が T3（不可なら CLI）で LLM にノートブックを書かせる。置き場は AGENTS.md のあるリポジトリの projects/<案件>/。入力ファイル・SPEC.md・README_upload.md（アップロードする2ファイルと sha256）を同じ場所に。
+2. Rutzbo か box でオフライン実行して最後まで通す（BQ なし）。決まった処理はスクリプトで。
+3. 独立レビュー：Rutzbo の qwen4:latest と Gemini（agy gemini-4-neon-high）の2系統。リーク・交差検証の分け方・BQ の範囲・出力の識別子を点検し、両方合格まで直す（元の版は *_v1 で残す）。Shelpha 検証期間中（若松さんの終了宣言まで）は、DEC-20261230-001・DEC-20261230-002（5co-hub/shelpha-memory `memory/decisions.md`）に基づき、独立レビュー・照合に使うLLM（Rutzboの qwen4:latest、agy の Gemini）と、分析・検証・機械学習のLLMに、生データ・ASIN・売上を渡してよい。若松さんの終了宣言で元に戻る（戻し方は DEC-20261230-002）。秘密の値（鍵・トークン・パスワード・Cookie）は渡さない。B.parquet は開かない。
+4. Colab 実行：ブラウザは使わず、公式の Google Colab CLI（`colab` コマンド、https://github.com/googlecolab/google-colab-cli）で行う。T3（不可なら CLI）から Codex または Claude にコマンドを打たせる。標準 CPU、Colab 内蔵の生成 AI は使わない、共有しない。手順は ①`colab usage`（実行前の CU 残量）②`colab new -s <名前>`（実行環境を立ち上げる）③`colab upload`（ノートと入力）④`colab exec -s <名前> -f <ノート>.ipynb`（実行）⑤`colab download`（出力 zip を保存）⑥`colab stop -s <名前>`（止める）⑦`colab usage`・`colab sessions`（実行後の CU 残量と、残っている実行環境が0件であること）。失敗したら Colab 上で直し続けず、手順1〜3（オフライン実行とレビュー）に戻す。サインインは個人 Google AI Ultra（widenormal@gmail.com）で、実行する端末（Rutzbo）に1回だけ若松さんが行う（2026-12-30 20:14 JST、Rutzbo で立ち上げ・実行・停止と CU 残量の取得を確認）。CLI が使えないときだけ、box のブラウザで「アップロード、全部実行、出力の保存、ランタイムの削除」の4つに限って操作する（画面操作は Grok の使用量が重く、2026-12-07 の決定で Grok にさせない作業に入っているため）。
+5. セッション台帳：Colab 実行も1行として sessions/<bot>.yaml に書き、終わったら消す。
+6. 報告：結果・根拠・限界（候補と事実を分ける）・CU・保存場所。
+
+### 記録
+
+- 作業フォルダの progress.md に「Colab（個人Ultra）｜実行前後のCU｜秒数」を1行書く。
+- 返事の末尾の印は、今のやり方（LLM だけを書く）のままとする。
+
+### 止める条件
+
+- CU を使い切りそう、分割しても完走しない、割当が不安定 → 若松さんに相談。Colab Enterprise への切り替え（案C）は未承認であり、若松さんの承認なしに切り替えない。
+- サインインや2段階認証が要る、または Colab CLI のサインインが切れた → 若松さんに頼む（画面を渡すか、サインイン用のURLを送る）。
+
+### 実例
+
+- WELLA：projects/wella-opi-p2-ml-anomaly-2026-12-28/（v1 は両レビュー不合格 → v2 両合格 → Colab 89 秒、CU 2500→2500）。
