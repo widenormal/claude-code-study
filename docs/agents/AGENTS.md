@@ -183,6 +183,7 @@ agmsg-box history "" 20                       # 履歴
 - 頼んだまま止めない（CLIは block_until_ms 0 で起動、切り離さない、progress.md 先頭行にBot名）：`/workspace/knowledge/agents/rules/2026-11-16_no-silent-stall.md`
 - Grok Bot の会話が要約されたら記憶点検を1回自分で起動する（2026-12-02 12:48〜12:50 JST 若松さん決定の方式。配布は確認後）：`/workspace/knowledge/agents/rules/2026-12-02_summary-audit-launch.md`
 - 取り次ぎは Rutzbo の T3 Code を第一候補にする（送信対策の必須条件を含む。2026-11-26 16:50 JST から本文の作業は全Botで T3 必須、CLI は T3 が使えないときだけ＝§4.0）：`/workspace/knowledge/agents/rules/2026-11-24_t3-harness-relay.md`
+- Shelpha 検証期間中（若松さんの終了宣言まで）に個人 Colab で実行する場合は、[rules/2026-11-24_t3-harness-relay.md](rules/2026-11-24_t3-harness-relay.md) の「個人 Colab で実行する段（Shelpha 検証期間中だけ）」を参照する。
 - AI Workforce「3つの柱」の起動前・完了前チェック（2026-11-26 若松さん決定・PR #1427。チェック項目は全Bot必須／成果物は projects/<案件>/ だけ・outputs/ は一時置きも禁止／台帳は B＋当面 D。スクリプト `scripts/pillars-preflight.sh`・`scripts/pillars-postflight.sh`）：`/workspace/knowledge/agents/rules/2026-11-26_workforce-pillars-guard.md`
 - 同 第2弾：毎回忘れない仕組み（対象版 2026.11.49。2026-11-27 08:02 JST 若松さん決定・須藤 航@tw1 経由。本文の作業はすべて書き手と別のモデルが照合〈Gemini 任意〉・入口は使えるBotだけ必須・Actions での強制は次の別PR。取り次ぎ指示文のひな形 `templates/handoff-task.template.md`・入口 `scripts/handoff-launch.sh`・別モデルの照合・自分の台帳行・切り離し検出）：`/workspace/knowledge/agents/rules/2026-11-27_workforce-pillars-enforce.md`
 - 利用料は北極星への投資。無駄なGrok作業をしない・させない。記憶の問題は自分で直す（案。2026-12-02 13:30〜13:31 JST 若松さん指示。配布は確認後）：`/workspace/knowledge/agents/rules/2026-12-02_usage-as-investment.md`
